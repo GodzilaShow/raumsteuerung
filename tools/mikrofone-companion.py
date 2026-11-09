@@ -37,10 +37,13 @@ def opt(value, expr=False):
 def befehle(modus, tt, headset):
     """RCP-Befehle je Modus. Wert 1 = stumm (am Gerät prüfen)."""
     gruppe = lambda g, stumm: 'set RM:MicMute/Group %d 0 %d' % (g, stumm)
+    # MicMute/All wirkt nur auf die RM-TT (Dante). Analoges MIC IN 1 (Headset) separat:
+    # RM:ExtMic_Fader/Ch/On, 1 = an, 0 = aus (am Gerät geprüft 09.11.2026).
+    headset_an = lambda an: 'set RM:ExtMic_Fader/Ch/On 0 0 %d' % (1 if an else 0)
     if modus == 'stumm':
-        return ['set RM:MicMute/All 0 0 1']
+        return ['set RM:MicMute/All 0 0 1', headset_an(False)]
     tt_stumm = 1 if modus == 'sprecher' else 0
-    return ['set RM:MicMute/All 0 0 0', gruppe(headset, 0)] + [gruppe(g, tt_stumm) for g in tt]
+    return ['set RM:MicMute/All 0 0 0', headset_an(True), gruppe(headset, 0)] + [gruppe(g, tt_stumm) for g in tt]
 
 
 def main():

@@ -45,6 +45,8 @@ Teams-Ton von außen → USB → RM-CR → Lautsprecher. Steuerung des RM-CR: Co
   „Raum an“ → Alle sprechen, „Raum aus“ → Alle stumm, Teams-Ende → keine Änderung.
 - Nur Sprecher: Headset an, RM-TT stumm; ein Gast drückt die Taste am RM-TT (Modus „Mute Toggle“) und spricht.
 - RCP: Mute-Gruppen `RM:MicMute/Group` (je RM-TT eine Gruppe 0–3, Headset Gruppe 4) und `RM:MicMute/All`.
+- `RM:MicMute/All` schaltet nur die RM-TT stumm, **nicht** das analoge MIC IN 1 (Headset). Dafür:
+  `set RM:ExtMic_Fader/Ch/On 0 0 0` (aus) / `… 0 0 1` (an). Am Gerät geprüft am 09.11.2026.
   **Am Gerät noch nicht geprüft** (Index, Wert 1 = stumm?): `get RM:MicMute/Group 0 0`; sonst Parameter des Skripts anpassen.
 - Mikrofone nur nach Teams (USB), nicht auf die Saal-Lautsprecher – Einstellung im RM-CR.
 - Später: Start-Modus in den Einstellungen von Raumsteuerung.exe (heute Skript-Parameter `--start`).

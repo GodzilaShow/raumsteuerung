@@ -312,3 +312,10 @@ Quellen als Word-Datei `docs/Recherche-Kabellos-Publikumkamera-2026-10-23.docx`,
 - **Just Social:** Tablet „Schon ein Meeting-Link?“ → Fenster mit 3 Schritten → `r5_tcmd = social` → Edge InPrivate mit
   kreisverwaltung.emsland.social; Fenster schliesst beim Meeting-Beginn/-Ende. Bewusst Edge (nicht Chrome).
 - **Pause** ist wieder eine Kachel bei den Kamera-Ansichten (ganze Pause wie oben), unten kein Pause-Knopf mehr.
+
+## 09.11.2026 – Headset in „Alle stumm“
+- Befund: `RM:MicMute/All` muted nur die RM-TT. Das Sennheiser-Headset (analog MIC IN 1) blieb bei „Alle stumm“/Pause hörbar.
+- Lösung (am Gerät geprüft): `set RM:ExtMic_Fader/Ch/On 0 0 0` = Headset aus, `… 0 0 1` = an.
+  `tools/mikrofone-companion.py` ergänzt: 1/4/3 sendet „aus“, 1/4/1 und 1/4/2 senden „an“.
+- Netz: Der Mobile Hotspot belegt 192.168.137.1. Dann bekommt Ethernet keine Adresse (169.254.x), RM-CR nicht erreichbar.
+  Übergang: Hotspot aus, Ethernet statisch 192.168.137.10/24. Später Hotspot auf ein anderes Netz (z. B. 192.168.138.x) legen.
