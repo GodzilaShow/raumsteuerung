@@ -35,7 +35,7 @@ Webserver + Teams-Steuerung, zeigt Status, Einstellungen, Pausenbild.
 - Im Meeting: große Knöpfe **Kamera · Präsentation zeigen** (Teams teilt einen echten Bildschirm), Verlassen klein oben.
 - Kamera-Ansichten: Nur Redner / Diskussion + Kachel **Pause** (Teams-Pausenbild + Saal-Pausenbild `pause.png` +
   Mikrofone stumm; Beenden stellt alles wieder her).
-- Zeile **Mikrofone | Lautsprecher**: Alle sprechen · Nur Sprecher · Alle stumm (`r5_mic_mode`, Buttons 1/4/1–3;
+- Zeile **Mikrofone | Lautsprecher**: Alle sprechen · Nur Redner · Alle stumm (`r5_mic_mode`, Buttons 1/4/1–3;
   Headset = `RM:ExtMic_Fader`, RM-TT = `RM:MicMute`) und „− 60 % + Ton aus“ (bei aus steht groß AUS).
 - Teams-Fehler nur 10 s rot; „Teams ist abgemeldet“ → IT-Service 2020.
 - Kamera-Seite: Redner-Kamera (PTZ, 3 Presets, VISCA vorbereitet). Publikum-Kamera fest, keine Steuerung.

@@ -3,7 +3,7 @@
 
 Drei Modi für das Tablet (Zeile „Mikrofone | Lautsprecher“):
   1/4/1 Alle sprechen  -> Tischmikrofone RM-TT 1-4 und Headset (EW-D, MIC IN 1) an
-  1/4/2 Nur Sprecher   -> Headset an, RM-TT stumm. Ein Gast kann am RM-TT die Taste drücken und sprechen
+  1/4/2 Nur Redner   -> Headset an, RM-TT stumm. Ein Gast kann am RM-TT die Taste drücken und sprechen
                           (RM-TT im Modus „Mute Toggle“).
   1/4/3 Alle stumm     -> alle Mikrofone stumm
 Jeder Button setzt r5_mic_mode (alle | sprecher | stumm). Das Tablet liest die Variable zurück.

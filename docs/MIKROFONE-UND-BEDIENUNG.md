@@ -39,11 +39,11 @@ Teams-Ton von außen → USB → RM-CR → Lautsprecher. Steuerung des RM-CR: Co
 - Hat Windows **kein Mikrofon** (RM-CR-USB fehlt), sperrt Teams „Mikro an“ → Tablet-Knopf wirkt nicht.
 
 ## Saal-Mikrofone auf dem Tablet (eingebaut 27.10.2026)
-- Zeile „Mikrofone | Lautsprecher“: links **Alle sprechen · Nur Sprecher · Alle stumm** (gewählt blau, „Alle stumm“ rot),
+- Zeile „Mikrofone | Lautsprecher“: links **Alle sprechen · Nur Redner · Alle stumm** (gewählt blau, „Alle stumm“ rot),
   rechts „Lautsprecher − 60 % + Ton aus“. Der Teams-Knopf „Mikro“ ist ausgeblendet (sonst zwei „Mikro aus“).
 - Companion: Buttons 1/4/1–3, Variable `r5_mic_mode` (alle/sprecher/stumm), erzeugt mit `tools/mikrofone-companion.py`.
   „Raum an“ → Alle sprechen, „Raum aus“ → Alle stumm, Teams-Ende → keine Änderung.
-- Nur Sprecher: Headset an, RM-TT stumm; ein Gast drückt die Taste am RM-TT (Modus „Mute Toggle“) und spricht.
+- Nur Redner: Headset an, RM-TT stumm; ein Gast drückt die Taste am RM-TT (Modus „Mute Toggle“) und spricht.
 - RCP: Mute-Gruppen `RM:MicMute/Group` (je RM-TT eine Gruppe 0–3, Headset Gruppe 4) und `RM:MicMute/All`.
 - `RM:MicMute/All` schaltet nur die RM-TT stumm, **nicht** das analoge MIC IN 1 (Headset). Dafür:
   `set RM:ExtMic_Fader/Ch/On 0 0 0` (aus) / `… 0 0 1` (an). Am Gerät geprüft am 09.11.2026.
