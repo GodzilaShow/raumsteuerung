@@ -52,6 +52,21 @@ foreach ($p in 8080, 8000) {
   }
 }
 
+# OBS: Update-Fenster („Neues Update verfügbar“) abschalten – es verdeckt im Raum die Bedienung.
+# Gilt fuer alle Benutzerprofile mit OBS-Einstellungen. OBS schreibt beim Beenden seine Werte zurueck,
+# daher nur aendern, wenn OBS nicht laeuft (sonst Hinweis). Updates bei Bedarf von Hand (IT).
+$obsLaeuft = [bool](Get-Process -Name obs64 -ErrorAction SilentlyContinue)
+foreach ($ini in Get-ChildItem 'C:\Users\*\AppData\Roaming\obs-studio\global.ini' -ErrorAction SilentlyContinue) {
+  $text = [IO.File]::ReadAllText($ini.FullName)
+  if ($text -match '(?m)^EnableAutoUpdates=false\r?$') { continue }
+  if ($obsLaeuft) { Write-Host "OBS laeuft - Update-Pruefung NICHT abgeschaltet ($($ini.FullName)). OBS beenden und erneut installieren." -ForegroundColor Yellow; continue }
+  if ($text -match '(?m)^EnableAutoUpdates=') { $text = $text -replace '(?m)^EnableAutoUpdates=[^\r\n]*', 'EnableAutoUpdates=false' }
+  elseif ($text -match '(?m)^\[General\]') { $text = $text -replace '(?m)^\[General\][^\r\n]*', "[General]`r`nEnableAutoUpdates=false" }
+  else { $text = "[General]`r`nEnableAutoUpdates=false`r`n" + $text }
+  [IO.File]::WriteAllText($ini.FullName, $text, (New-Object Text.UTF8Encoding $true))
+  Write-Host "OBS-Update-Pruefung abgeschaltet: $($ini.FullName)" -ForegroundColor Green
+}
+
 # Autostart fuer alle Benutzer bei der Anmeldung (Raum-PC: automatische Anmeldung des Raumkontos)
 Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Raumsteuerung' -Value "`"$exe`" --tray"
 # Jetzt starten - ueber den Explorer, damit es als normaler Benutzer laeuft (nicht als Administrator)
