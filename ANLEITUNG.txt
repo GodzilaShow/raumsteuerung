@@ -102,7 +102,7 @@ iPad (Safari):
 6. Test nach der Einrichtung
 ----------------------------
 Zuerst C:\Raumsteuerung\pruefen.cmd doppelklicken: alles grün = Technik läuft, sonst steht dort, was zu tun ist.
-[ ] Raum starten -> Virtual Cam läuft, Kachel "Nur im Raum"; "Teams-Meeting starten" -> nach ca. 15 s "Live in Teams"
+[ ] Raum starten -> Virtual Cam läuft, Kachel "Nur im Raum"; "Neues Teams-Meeting" -> nach ca. 30 s "Live in Teams"
 [ ] Alle 5 Ansichten tippen -> OBS wechselt die Szene
 [ ] Lautstärke + / - -> Lautsprecher werden leiser / lauter
 [ ] Hilfe -> "Ton zurücksetzen" -> Ton an, mittlere Lautstärke
@@ -206,17 +206,17 @@ Einrichtung:
      Desktop). Raum-PC: automatische Anmeldung des Raum-Kontos einrichten, sonst läuft sie erst nach Anmeldung.
      Neustart: Raumsteuerung -> Werkzeuge -> Dienste neu starten.
   b) Nach installieren.ps1 läuft sie sofort (kein Ab-/Anmelden nötig).
-  c) Test: Teams-Meeting starten -> Tablet zeigt die Leiste. "Mikro" tippen -> Teams schaltet stumm.
+  c) Test: "Neues Teams-Meeting" -> Tablet zeigt die Leiste. "Mikro" tippen -> Teams schaltet stumm.
      Ohne Tablet: C:\Raumsteuerung\teams-steuerung.ps1 -Status   bzw.  -Befehl mute
   d) Protokoll: C:\Raumsteuerung\teams-steuerung.log
-Meeting des Raums per Knopf starten ("Teams-Meeting starten" oben am Tablet; "Raum starten" schaltet nur den Raum ein):
-  e) Einmal ein festes Meeting des Raumkontos anlegen (Serie ohne Enddatum oder dauerhafter
-     Besprechungslink) und den Link in C:\Raumsteuerung\teams-link.txt speichern (eine Zeile).
-     Die Datei liegt nur auf dem Raum-PC, nicht im Repository. installieren.ps1 überschreibt sie nicht.
-  f) In den Besprechungsoptionen: "Wer kann den Wartebereich umgehen" = "Alle" (sonst warten
-     Online-Teilnehmer, bis jemand im Raum sie zulässt).
-  g) Ablauf: Companion 1/0/7 setzt r5_tcmd = join -> teams-steuerung.ps1 öffnet den Link in Teams,
-     schaltet Kamera + Mikro ein, drückt "Jetzt teilnehmen" (ca. 15 s). Das Meetingfenster bleibt offen.
+Teams-Meeting per Knopf starten ("Raum starten" schaltet nur den Raum ein; ein festes Meeting des Raums gibt es nicht mehr):
+  e) "Neues Teams-Meeting" (oben am Tablet): Tablet setzt r5_tcmd = neu -> teams-steuerung.ps1 drückt in Teams
+     "Jetzt besprechen" - jedes Mal ein NEUES Meeting mit eigenem Chat. "Einladen" zeigt den Link als QR-Code
+     (an die Online-Teilnehmer schicken) und lässt Wartende zu.
+  f) "Schon ein Meeting-Link?": öffnet Just Social am Raum-PC (Edge InPrivate). Dort anmelden, den Link anklicken,
+     "In Teams öffnen" - das Tablet übernimmt das Meeting automatisch. Die Anmeldung wird nicht gespeichert.
+  g) Für Tests/Stream Deck gibt es weiter r5_tcmd = join (Companion 1/0/7): öffnet den Link aus
+     C:\Raumsteuerung\teams-link.txt und drückt "Jetzt teilnehmen". Das Meetingfenster bleibt offen.
      Fortschritt/Fehler in r5_t_status, das Tablet zeigt "Teams-Meeting startet …" bzw. einen Hinweis.
      "Raum ausschalten" (1/0/2) verlässt auch das Meeting.
   h) Teams läuft auf einem eigenen Monitor am Sprecherplatz (zusammen mit OBS), dort sieht man Teilnehmer
@@ -240,7 +240,7 @@ Teams-Bild: Präsentation geteilt + Personen über die Kamera (Standard; seit 22
      Teams-Fenster ("teamsBildschirm"): Nummer, Teil des Monitornamens oder "aus" (nie verschieben). Ohne Eintrag
      der erste Neben-Bildschirm, der nicht geteilt wird. Das Skript legt große Teams-Fenster alle 5 s dorthin,
      auch vom Präsentations-Bildschirm weg (außer während des Teilens).
-  l) "Teams-Meeting starten" tritt nur mit Kamera bei (ca. 20 s), Kamera-Szene immer "Nur Redner".
+  l) "Neues Teams-Meeting" startet nur mit Kamera (ca. 30 s), Kamera-Szene immer "Nur Redner".
      Nach dem Meeting (Verlassen am Tablet, in Teams oder von anderen beendet) Kamera-Szene "Pausenbild".
      Die Präsentation teilt erst der Knopf "Präsentation zeigen" (r5_tcmd share_on/share_off,
      Zustand r5_t_share, ca. 10 s); "Präsentation beenden" stoppt das Teilen. "Kamera an/aus" = Teams-Kamera.

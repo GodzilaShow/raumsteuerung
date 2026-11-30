@@ -21,8 +21,9 @@ Teams bekommt das Bild in **zwei Kanälen** (wie Teams Rooms):
 | ![](ui-1-raum-an-ohne-meeting.png) | ![](ui-2-im-meeting.png) | ![](ui-3-praesentation-wird-gezeigt.png) |
 
 - „Raum starten“ → Kamera-Szene „Nur Redner“.
-- Großer Knopf **„Teams-Meeting starten“** → `teams-steuerung.ps1` tritt dem Raum-Meeting bei (`teams-link.txt`),
-  **nur mit Kamera**, ohne Teilen.
+- Großer Knopf **„Neues Teams-Meeting“** → `teams-steuerung.ps1` startet in Teams ein neues Meeting („Jetzt besprechen“,
+  `r5_tcmd` = `neu`), **nur mit Kamera**, ohne Teilen. „Einladen“ zeigt den Link als QR-Code.
+- **„Schon ein Meeting-Link?“** → Just Social am Raum-PC (Edge InPrivate), Link anklicken, Tablet übernimmt.
 - Im Meeting drei große Knöpfe: **Mikro / Kamera / „Präsentation zeigen“** (`r5_tcmd` = `share_on`/`share_off`,
   Zustand `r5_t_share`). „Verlassen“ klein oben neben „Raum ausschalten“ (beendet vorher das Teilen).
 - Im Modus „teilen“ (`r5_t_mode`, gemeldet von `teams-steuerung.ps1`) blendet das Tablet **„Alles im Blick“ und
