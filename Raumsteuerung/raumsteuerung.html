@@ -2826,9 +2826,14 @@ function setVol(n) {
 function fit() {
   var sx = window.innerWidth / 1280, sy = window.innerHeight / 800, sc = Math.min(sx, sy);
   var st = $('#stage');
+  // Bühne auf das Seitenverhältnis des Fensters strecken (z. B. 16:9 am PC) – sonst bleiben
+  // links/rechts dunkle Ränder und die Seite wirkt verschoben. Höchstens 40 % breiter/höher.
+  var w = Math.min(window.innerWidth / sc, 1280 * 1.4), h = Math.min(window.innerHeight / sc, 800 * 1.4);
+  st.style.width = w + 'px';
+  st.style.height = h + 'px';
   st.style.transform = 'scale(' + sc + ')';
-  st.style.left = ((window.innerWidth - 1280 * sc) / 2) + 'px';
-  st.style.top = ((window.innerHeight - 800 * sc) / 2) + 'px';
+  st.style.left = ((window.innerWidth - w * sc) / 2) + 'px';
+  st.style.top = ((window.innerHeight - h * sc) / 2) + 'px';
 }
 window.addEventListener('resize', fit); fit();
 
