@@ -42,7 +42,9 @@ if (-not (Test-Path $pauseZiel) -or $altePausenbilder -contains (Get-FileHash $p
   Copy-Item (Join-Path $PSScriptRoot 'pause.png') $pauseZiel -Force
 }
 # Nicht mehr benutzt (Publikum-Kamera fest, keine Mikrofon-Automatik seit 22.10.2026)
-foreach ($alt in 'mikro-automatik.ps1', 'mikrofone-testen.cmd') { Remove-Item (Join-Path $ziel $alt) -Force -ErrorAction SilentlyContinue }
+# Ebenso Reste frueherer Updates: alte Installer-Kopien (werden nie aktualisiert, Original liegt im Repo),
+# Zwischenstand der Exe, Sicherung der Seite, Protokoll der alten Mikrofon-Automatik
+foreach ($alt in 'mikro-automatik.ps1', 'mikrofone-testen.cmd', 'mikro-automatik.log', 'Raumsteuerung.neu.exe', 'installieren.ps1', 'deinstallieren.ps1', 'raumsteuerung.html.vor-*.bak') { Remove-Item (Join-Path $ziel $alt) -Force -ErrorAction SilentlyContinue }
 
 # Firewall: Port 8080 (Seite) und 8000 (Companion) im lokalen Netz erlauben
 foreach ($p in 8080, 8000) {
