@@ -213,7 +213,7 @@ Teams-Meeting per Knopf starten ("Raum starten" schaltet nur den Raum ein; ein f
   e) "Neues Teams-Meeting" (oben am Tablet): Tablet setzt r5_tcmd = neu -> teams-steuerung.ps1 drückt in Teams
      "Jetzt besprechen" - jedes Mal ein NEUES Meeting mit eigenem Chat. "Einladen" zeigt den Link als QR-Code
      (an die Online-Teilnehmer schicken) und lässt Wartende zu.
-  f) "Schon ein Meeting-Link?": öffnet Just Social am Raum-PC (Edge InPrivate). Dort anmelden, den Link anklicken,
+  f) "Mit Einladung beitreten": öffnet Just Social am Raum-PC (Edge InPrivate). Dort anmelden, den Link anklicken,
      "In Teams öffnen" - das Tablet übernimmt das Meeting automatisch. Die Anmeldung wird nicht gespeichert.
   g) Für Tests/Stream Deck gibt es weiter r5_tcmd = join (Companion 1/0/7): öffnet den Link aus
      C:\Raumsteuerung\teams-link.txt und drückt "Jetzt teilnehmen". Das Meetingfenster bleibt offen.

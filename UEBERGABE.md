@@ -309,7 +309,7 @@ Quellen als Word-Datei `docs/Recherche-Kabellos-Publikumkamera-2026-10-23.docx`,
   **Zum Admin:** Strg+Alt+Entf → „Benutzer wechseln“ (oder beim Neustart Umschalt halten). `-Aufheben` nimmt beides zurück.
 - **Teams abgemeldet:** teams-steuerung.ps1 erkennt die Kontoauswahl (alle 10 s ausserhalb eines Meetings) →
   `r5_t_status = fehler: abgemeldet` → Tablet: „Teams ist abgemeldet – IT-Service 2020 anrufen“ (Knopf gesperrt).
-- **Just Social:** Tablet „Schon ein Meeting-Link?“ → Fenster mit 3 Schritten → `r5_tcmd = social` → Edge InPrivate mit
+- **Just Social:** Tablet „Mit Einladung beitreten“ → Fenster mit 3 Schritten → `r5_tcmd = social` → Edge InPrivate mit
   kreisverwaltung.emsland.social; Fenster schliesst beim Meeting-Beginn/-Ende. Bewusst Edge (nicht Chrome).
 - **Pause** ist wieder eine Kachel bei den Kamera-Ansichten (ganze Pause wie oben), unten kein Pause-Knopf mehr.
 

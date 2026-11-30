@@ -31,7 +31,7 @@ Webserver + Teams-Steuerung, zeigt Status, Einstellungen, Pausenbild.
 - `installieren.ps1` (Admin) kopiert nach `C:\Raumsteuerung`, Firewall, Autostart. `pruefen.ps1` = Anlagen-Check.
 
 ## Bedienung (Tablet) – aktueller Stand
-- Start: „Raum starten“. Ohne Meeting: „Neues Teams-Meeting“ und „Schon ein Meeting-Link?“ (Just Social, Edge InPrivate).
+- Start: „Raum starten“. Ohne Meeting: „Neues Teams-Meeting“ und „Mit Einladung beitreten“ (Just Social, Edge InPrivate).
 - Im Meeting: große Knöpfe **Kamera · Präsentation zeigen** (Teams teilt einen echten Bildschirm), Verlassen klein oben.
 - Kamera-Ansichten: Nur Redner / Diskussion + Kachel **Pause** (Teams-Pausenbild + Saal-Pausenbild `pause.png` +
   Mikrofone stumm; Beenden stellt alles wieder her).
