@@ -278,3 +278,18 @@ Windows einmal einstellen:
       "Nummern zeigen" zum Zuordnen), danach pruefen.cmd: Zeilen "Praesentation teilen" und "Teams-Fenster" grün
 Wartung: OBS bewusst schließen (z. B. zum Bearbeiten) -> der Wächter startet es nach spätestens 30 s neu.
 Dafür vorher Raumsteuerung beenden (Rechtsklick auf das Symbol -> Beenden), danach wieder starten.
+
+11. Nach Teams-Updates, Sperrbildschirm (seit 01.12.2026)
+---------------------------------------------------------
+Teams-Updates ändern manchmal Knopfnamen - dann klappt "Neues Teams-Meeting", "Einladen" oder "Präsentation zeigen"
+nicht mehr. Die Steuerung prüft das selbst:
+  - Selbsttest: Nach jedem Teams-Update (neue Version) testet teams-steuerung.ps1 den ganzen Ablauf (Neues Meeting,
+    Link, Präsentation, Verlassen; ca. 40 s), sobald der Raum 15 min aus ist und der PC nicht gesperrt ist.
+    Schaltet jemand den Raum ein, bricht der Test ab. Von Hand: Companion-Variable r5_tcmd = selbsttest.
+  - Ergebnis: C:\Raumsteuerung\teams-selbsttest.txt, Zeile in pruefen.cmd und in Raumsteuerung.exe (Status).
+  - Fehler: Tablet zeigt auf der Startseite einen gelben "Hinweis für die IT". C:\Raumsteuerung\teams-diagnose.txt
+    enthält alle Teams-Knöpfe mit Namen -> neuen Namen in teams-steuerung.ps1 ergänzen, installieren.ps1.
+    Bis dahin: Meeting am Rednerplatz in Teams selbst starten ("Jetzt besprechen") - das Tablet übernimmt.
+  - Details: docs/WARTUNG-UND-RISIKEN.md
+Gesperrter PC: Teams lässt sich dann nicht bedienen. Das Tablet zeigt "Raum-PC ist gesperrt" und geht nach der
+Anmeldung am Raum-PC von selbst weiter. Besser: Sperre bei Inaktivität aus (Abschnitt 10), mit der IT klären.

@@ -149,6 +149,19 @@ if (Test-Path $tlog) {
   $txt = $(if ($tstart) { 'gestartet ' + $tstart.Substring(0, 19) } else { 'laeuft' }) + $(if ($tin -eq '1') { ', Teams-Meeting offen' } else { ', kein Meeting' })
   Zeile OK 'Teams-Steuerung' $txt
 } else { Zeile WARN 'Teams-Steuerung' 'kein Protokoll - Tablet kann Teams nicht bedienen' 'Raumsteuerung.exe starten (startet bei Anmeldung automatisch)' }
+# Selbsttest nach Teams-Updates (teams-steuerung.ps1 schreibt teams-selbsttest.txt: Version|ok/fehler|Zeit|Schritt)
+$teamsVer = try { [string](Get-AppxPackage -Name MSTeams -ErrorAction Stop | Select-Object -First 1).Version } catch { '' }
+$stDatei = Join-Path $PSScriptRoot 'teams-selbsttest.txt'
+if (Test-Path $stDatei) {
+  $st = ([IO.File]::ReadAllText($stDatei)).Trim() -split '\|'
+  if ($st[1] -eq 'fehler') { Zeile FEHLER 'Teams-Selbsttest' ("gescheitert bei '{0}' ({1}, Teams {2})" -f $st[3], $st[2], $st[0]) 'docs/WARTUNG-UND-RISIKEN.md: teams-diagnose.txt ansehen, Knopfnamen in teams-steuerung.ps1 ergaenzen' }
+  elseif ($teamsVer -and $st[0] -ne $teamsVer) { Zeile WARN 'Teams-Selbsttest' ("Teams wurde aktualisiert ({0} -> {1}), Test steht noch aus" -f $st[0], $teamsVer) 'laeuft automatisch, wenn der Raum 15 min aus ist - oder Companion-Variable r5_tcmd = selbsttest' }
+  else { Zeile OK 'Teams-Selbsttest' ("OK am {0} (Teams {1})" -f $st[2], $st[0]) }
+} else { Zeile WARN 'Teams-Selbsttest' 'noch nie gelaufen' 'laeuft automatisch, wenn der Raum 15 min aus ist - oder Companion-Variable r5_tcmd = selbsttest' }
+$info = Get-Http 'http://127.0.0.1:8080/teams-info.json'
+if ($info -and $info.Code -eq 200 -and $info.Text -match '"locked":true') { Zeile WARN 'Raum-PC' 'gesperrt - Teams laesst sich nicht bedienen, Tablet zeigt einen Hinweis' 'am Raum-PC anmelden; automatische Sperre mit der IT klaeren' }
+$diag = Join-Path $PSScriptRoot 'teams-diagnose.txt'
+if (Test-Path $diag) { Zeile INFO 'Teams-Diagnose' ('letzte Diagnose ' + (Get-Item $diag).LastWriteTime.ToString('dd.MM.yyyy HH:mm') + ' - teams-diagnose.txt') }
 
 # ---------- Netzwerk / Firewall ----------
 $netz = @{}

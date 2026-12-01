@@ -83,6 +83,22 @@ namespace Raumsteuerung
             z.Add(tz);
             bool teams = Process.GetProcessesByName("ms-teams").Length > 0;
             z.Add(new Zeile("Teams", teams ? Ampel.Gruen : Ampel.Gelb, teams ? "läuft" : "nicht gestartet", "Teams starten, „Teams automatisch starten“ anhaken"));
+            // Selbsttest nach Teams-Updates (teams-steuerung.ps1 schreibt Version|ok/fehler|Zeit|Schritt)
+            try
+            {
+                string sp = Path.Combine(Program.Ordner, "teams-selbsttest.txt");
+                if (File.Exists(sp))
+                {
+                    var s = File.ReadAllText(sp).Trim().Split('|');
+                    string zeit = s.Length > 2 ? s[2] : "", schritt = s.Length > 3 ? s[3] : "";
+                    if (s.Length > 1 && s[1] == "fehler")
+                        z.Add(new Zeile("Teams-Selbsttest", Ampel.Rot, "gescheitert: " + schritt,
+                            "Teams wurde aktualisiert und die Automatik findet einen Knopf nicht – teams-diagnose.txt ansehen (docs/WARTUNG-UND-RISIKEN.md)"));
+                    else z.Add(new Zeile("Teams-Selbsttest", Ampel.Gruen, "OK am " + zeit));
+                }
+                else z.Add(new Zeile("Teams-Selbsttest", Ampel.Grau, "noch nicht gelaufen (läuft, wenn der Raum 15 min aus ist)"));
+            }
+            catch { }
             // Netzwerk
             var nz = Netz();
             if (nz != null) z.Add(nz);

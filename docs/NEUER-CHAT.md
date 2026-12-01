@@ -1,4 +1,4 @@
-# Weitermachen in einem neuen Chat – Raumsteuerung Sitzungszimmer 5 (Stand 30.11.2026)
+# Weitermachen in einem neuen Chat – Raumsteuerung Sitzungszimmer 5 (Stand 01.12.2026)
 
 Alles unter der Linie in einen neuen Claude-Code-Chat mit dem Repo **GodzilaShow/raumsteuerung** einfügen.
 
@@ -24,7 +24,7 @@ Webserver + Teams-Steuerung, zeigt Status, Einstellungen, Pausenbild.
 - `Raumsteuerung/teams-steuerung.ps1` – Teams: neues Meeting („Jetzt besprechen“), Link öffnen (Just Social),
   Mikro/Kamera, Bildschirm teilen, Teams-Fenster auf den Teams-Bildschirm, Einladen-Dialog mit QR, Abmelde-Erkennung.
   Einstellungen in `mikro-automatik.json` (Name historisch). `.ps1` = UTF-8 mit BOM + CRLF beibehalten.
-- `tools/RaumsteuerungTray/*.cs` → `Raumsteuerung/Raumsteuerung.exe` (Version 1.7). Bauen: `build.sh` (Mono, Linux)
+- `tools/RaumsteuerungTray/*.cs` → `Raumsteuerung/Raumsteuerung.exe` (Version 1.8, Status zeigt Teams-Selbsttest). Bauen: `build.sh` (Mono, Linux)
   oder `build.ps1` (Windows csc). Exe wird mit committet; Version in `Program.cs` erhöhen.
 - `android-kiosk/` – Kiosk-App (Build per GitHub Actions), URL derzeit `http://192.168.137.1:8080`.
 - `Raum5_Companion.companionconfig` + `tools/*-companion.py` (erzeugen Buttons/Variablen), `tools/raumkonto-einrichten.ps1`.
@@ -38,6 +38,11 @@ Webserver + Teams-Steuerung, zeigt Status, Einstellungen, Pausenbild.
 - Zeile **Mikrofone | Lautsprecher**: Alle sprechen · Nur Redner · Alle stumm (`r5_mic_mode`, Buttons 1/4/1–3;
   Headset = `RM:ExtMic_Fader`, RM-TT = `RM:MicMute`) und „− 60 % + Ton aus“ (bei aus steht groß AUS).
 - Teams-Fehler nur 10 s rot; „Teams ist abgemeldet“ → IT-Service 2020.
+- PC gesperrt → Tablet „Raum-PC ist gesperrt“ (teams-info.json `locked`). Selbsttest nach Teams-Updates
+  (`teams-selbsttest.txt`, von Hand `r5_tcmd = selbsttest`), Fehler → gelber IT-Hinweis auf der Startseite,
+  `teams-diagnose.txt` mit allen Knopfnamen. Teams-Update 12/2026: „Jetzt besprechen“ heißt für UI Automation
+  „Starten Sie sofort eine Teams-Besprechung.“, Personen/Teilen sind ExpandCollapse (`Invoke-Knopf`).
+- AP2-Material: `docs/AP2/` (STAND, TESTPROTOKOLL, KI-NUTZUNG, FACHGESPRAECH). Doku schreibt Arsenij selbst.
 - Kamera-Seite: Redner-Kamera (PTZ, 3 Presets, VISCA vorbereitet). Publikum-Kamera fest, keine Steuerung.
 - Wünsche des Nutzers: wenige große Knöpfe mit kleinen Symbolen, keine Balken, nichts Überladenes.
 
