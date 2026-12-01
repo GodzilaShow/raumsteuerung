@@ -15,14 +15,14 @@ Stand: 01.12.2026.
 |---|---|---|---|
 | 0 Deckblatt, Verzeichnisse | fehlt | – | Prüfungsnummer, Ausbilder |
 | 1 Einleitung | Gliederung + Stichpunkte | `UEBERGABE.md` (Ausgangslage) | genehmigter Antrag (Titel, Ziel, Abgrenzung) |
-| 2 Projektplanung | fehlt | Git-Historie (Daten der Arbeitstage) | Stunden-Soll aus dem Antrag |
+| 2 Projektplanung | fehlt | `docs/AP2/ZEITLEISTE.md` (16 Arbeitstage, Planänderungen mit Datum) | Stunden-Soll aus dem Antrag |
 | 3 Analyse | fehlt | `docs/AP2/FACHGESPRAECH.md` Fragen 3, 20 | Ticketzahlen, Personalkostensatz, Angebote AN26-0893/0926 |
 | 4 Entwurf / Entscheidungen | Material | `docs/NETZPLAN.md`, `SICHERHEIT.md`, `TECHNIK.md` „Warum so gebaut“ | Nutzwertanalyse |
 | 5 Umsetzung | Material | `TECHNIK.md`, `docs/KONTEXT-Raum-PC.md` | Auswahl der wichtigsten Schritte |
 | 6 Qualitätssicherung | **Material fertig** | `docs/AP2/TESTPROTOKOLL.md` (T1–T8, Auswertung 22.10.–01.12.) | Hardware-Tests H1–H6, Playwright-Tests nachholen |
 | 7 Einführung / Übergabe | Material | `ANLEITUNG.txt`, Kurzanleitung (PDF), `docs/WARTUNG-UND-RISIKEN.md` | Einweisung durchführen |
-| 8 Fazit | fehlt | `docs/AP2/TESTPROTOKOLL.md` Abschnitt 3 (Soll-Ist Qualität) | Ist-Stunden |
-| Anhang | Material | Netzplan, Testprotokoll, KI-Tabelle, Screenshots | Auswahl |
+| 8 Fazit | fehlt | `docs/AP2/TESTPROTOKOLL.md` Abschnitt 3, `docs/AP2/ZEITLEISTE.md` (Planänderungen) | Ist-Stunden |
+| Anhang | Material | Netzplan, Testprotokoll, KI-Tabelle, `docs/screenshots/` (9 aktuelle Tablet-Screenshots) | Auswahl |
 
 ## Vorbereitung Fachgespräch
 
