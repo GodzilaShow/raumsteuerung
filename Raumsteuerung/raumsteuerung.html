@@ -206,6 +206,9 @@ h2{margin:0;font-size:21px;font-weight:600}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes bump{40%{transform:scale(1.08)}100%{transform:scale(1)}}
+#dlgLock{z-index:30}#dlgLock .dialog{width:600px;align-items:center;text-align:center;padding:44px 40px 36px}
+#dlgLock .schloss{width:96px;height:96px;border-radius:50%;background:var(--bg);color:var(--blue);display:flex;align-items:center;justify-content:center;animation:ring 2s ease-out infinite}
+#dlgLock .warte{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--muted)}#dlgLock .warte i{width:10px;height:10px;border-radius:50%;background:var(--blue);animation:pulse 1.4s ease-in-out infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(0,113,188,.45)}70%,100%{box-shadow:0 0 0 22px rgba(0,113,188,0)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -398,6 +401,15 @@ h2{margin:0;font-size:21px;font-weight:600}
 <div id="invLink"></div>
 <div class="row"><button class="btn primary" data-act="tAdmit" id="tAdmit">Wartende zulassen</button><button class="btn" data-act="closeInvite">Schließen</button></div>
 </div></div></div>
+
+<!-- Raum-PC gesperrt (teams-steuerung.ps1 -> teams-info.json „locked“): Tablet sperren, bis der PC entsperrt ist -->
+<div class="overlay" id="dlgLock"><div class="dialog">
+<div class="schloss"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+<b>Raum-PC ist gesperrt</b>
+<p>Bitte am Rednerplatz am Raum-PC anmelden.<br>Danach geht es hier von selbst weiter.</p>
+<div class="warte"><i></i>Warte auf Anmeldung …</div>
+<p style="font-size:15px">Kein Zugang? IT-Service <b style="font-size:inherit;color:var(--blue)">2020</b></p>
+</div></div>
 
 <div class="overlay" id="dlgLink"><div class="dialog">
 <b>Mit Einladung beitreten</b>
@@ -3137,6 +3149,7 @@ function pollInfo() {
     if (!j) return;
     var link = typeof j.link === 'string' ? j.link : '', wait = parseInt(j.wait, 10) || 0;
     if (link !== (T.link || '') || wait !== (T.wait || 0)) { T.link = link; T.wait = wait; render(); }
+    $('#dlgLock').classList.toggle('show', j.locked === true);   // Raum-PC gesperrt -> Tablet wartet, bis er entsperrt ist
   }, function () {});
 }
 function poll() {

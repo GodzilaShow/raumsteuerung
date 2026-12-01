@@ -585,9 +585,10 @@ function Start-MeetNow {
 
 # ---------- Einladen: Meeting-Link + Wartebereich (fuer das Tablet, Datei teams-info.json) ----------
 $infoDatei = Join-Path $PSScriptRoot 'teams-info.json'
-$script:info = @{ link = ''; wait = 0 }; $script:infoText = ''
+# locked: Raum-PC gesperrt (Sperrbildschirm) - Teams laesst sich dann nicht bedienen, das Tablet zeigt einen Hinweis
+$script:info = @{ link = ''; wait = 0; locked = $false }; $script:infoText = ''
 function Write-TeamsInfo {
-  $t = '{"link":"' + ($script:info.link -replace '[\\"]', '') + '","wait":' + [int]$script:info.wait + '}'
+  $t = '{"link":"' + ($script:info.link -replace '[\\"]', '') + '","wait":' + [int]$script:info.wait + ',"locked":' + $(if ($script:info.locked) { 'true' } else { 'false' }) + '}'
   if ($t -eq $script:infoText) { return }
   try { [IO.File]::WriteAllText($infoDatei, $t, (New-Object Text.UTF8Encoding($false))); $script:infoText = $t } catch { }
 }
@@ -767,11 +768,18 @@ Write-Log ('Start Teams-Steuerung, Companion ' + $Companion + ', Benutzer ' + $e
 $alt = Get-Var 'r5_tcmd'
 if ($alt) { [void](Set-Var 'r5_tcmd' ''); Write-Log "Alter Befehl beim Start verworfen: $alt" }
 $script:linkVersucht = $false; $script:nextLobby = [DateTime]::MinValue; Write-TeamsInfo
-$script:abgemeldet = $false; $script:nextAbm = [DateTime]::MinValue
+$script:abgemeldet = $false; $script:nextAbm = [DateTime]::MinValue; $script:nextSperre = [DateTime]::MinValue
+$sitzung = (Get-Process -Id $PID).SessionId
 $script:wartenSeit = $null; $script:spaetSeit = $null; $script:lastLobby = [DateTime]::MinValue; $script:leaveZeit = [DateTime]::MinValue; $script:wegSeit = $null
 $last = @{}; $lastPush = [DateTime]::MinValue; $nextState = [DateTime]::MinValue; $companionOk = $true; $script:lastClose = [DateTime]::MinValue; $script:lastObs = [DateTime]::MinValue
 while ($true) {
   try {
+    # Gesperrt? Dann laeuft LogonUI in UNSERER Sitzung (in anderen Sitzungen zaehlt nicht)
+    if ([DateTime]::Now -ge $script:nextSperre) {
+      $script:nextSperre = [DateTime]::Now.AddSeconds(2)
+      $g = [bool](Get-Process LogonUI -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq $sitzung })
+      if ($g -ne $script:info.locked) { $script:info.locked = $g; Write-Log $(if ($g) { 'Raum-PC gesperrt' } else { 'Raum-PC entsperrt' }); Write-TeamsInfo }
+    }
     # Befehl vom Tablet / Stream Deck
     $cmd = Get-Var 'r5_tcmd'
     if ($null -eq $cmd) { if ($companionOk) { Write-Log 'Companion nicht erreichbar'; $companionOk = $false } }
