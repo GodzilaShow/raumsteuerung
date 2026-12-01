@@ -206,11 +206,18 @@ function Find-ShareTray {
   }
   return $null
 }
+# Knopf der Meeting-Leiste druecken. Personen/Teilen/Chat waren frueher InvokePattern, seit dem Teams-Update
+# 12/2026 ExpandCollapsePattern (Klappmenue) -> $auf: aufklappen bzw. zuklappen; sonst einfach druecken.
+function Invoke-Knopf($b, [bool]$auf = $true) {
+  $o = $null
+  if ($b.TryGetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern, [ref]$o)) { if ($auf) { $o.Expand() } else { $o.Collapse() }; return }
+  $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+}
 function Close-ShareTray {
   # Offenes Teilen-Menue verdeckt die Meeting-Leiste (kein hangup-button -> Raum gilt als "nicht im Meeting",
   # Verlassen/Mikro gingen ins Leere). Erst share-button erneut druecken (klappt das Menue zu), sonst Esc.
   $t = Find-ShareTray; if (-not $t) { return }
-  try { $b = $t.Win.FindFirst($Scope::Descendants, (Cond 'share-button')); if ($b) { $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep -Milliseconds 500 } } catch { }
+  try { $b = $t.Win.FindFirst($Scope::Descendants, (Cond 'share-button')); if ($b) { Invoke-Knopf $b $false; Start-Sleep -Milliseconds 500 } } catch { }
   if (Find-ShareTray) {
     try { [void][Fenster]::SetForegroundWindow([IntPtr]$t.Win.Current.NativeWindowHandle); Start-Sleep -Milliseconds 200; [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 400 } catch { }
   }
@@ -317,7 +324,9 @@ function Stop-Share {
   $w = Find-Meeting; if (-not $w) { return $false }
   $b = $w.FindFirst($Scope::Descendants, (Cond 'share-button'))
   if (-not $b -or $b.Current.Name -notmatch $TEILT) { return $true }
-  $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+  # "Teilen beenden": druecken, wenn moeglich; sonst wie ein Klappmenue behandeln (Teams-Update 12/2026)
+  $o = $null
+  if ($b.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$o)) { $o.Invoke() } else { Invoke-Knopf $b $true }
   for ($i = 0; $i -lt 10; $i++) { Start-Sleep -Milliseconds 300; $b = $w.FindFirst($Scope::Descendants, (Cond 'share-button')); if ($b -and $b.Current.Name -notmatch $TEILT) { break } }
   Write-Log 'Teilen beendet'; return $true
 }
@@ -356,7 +365,7 @@ function Start-Share {
   for ($versuch = 0; $versuch -lt 5; $versuch++) {
     $t = Find-ShareTray
     if (-not $t) {
-      try { $w.FindFirst($Scope::Descendants, (Cond 'share-button')).GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() } catch { }
+      try { Invoke-Knopf $w.FindFirst($Scope::Descendants, (Cond 'share-button')) $true } catch { }
       for ($i = 0; $i -lt 16 -and -not ($t = Find-ShareTray); $i++) { Start-Sleep -Milliseconds 250 }
       if (-not $t) { Write-Log 'Teilen: Teilen-Menue geht nicht auf'; return $false }
     }
@@ -559,6 +568,23 @@ function Find-TeamsMain {
   }
   return $best
 }
+# Nach "Jetzt besprechen" zeigt Teams im Meetingfenster "Andere einladen" (Besprechungslink kopieren /
+# Teilnehmende hinzufuegen). Solange das offen ist, sieht die Bedienungshilfe keinen Auflegen-Knopf -> der Raum
+# gaelte als "nicht im Meeting" (01.12.2026: "Teams-Start fehlgeschlagen"). Daher beim Beitritt schliessen;
+# den Link zeigt ohnehin das Tablet unter "Einladen".
+function Close-InviteDialog {
+  $cBtn = New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)
+  foreach ($w in Get-TeamsWindows) {
+    try {
+      if ($w.FindFirst($Scope::Descendants, $cHang)) { continue }
+      $knoepfe = @($w.FindAll($Scope::Descendants, $cBtn))
+      if (-not ($knoepfe | Where-Object { $_.Current.Name -match '(?i)^(besprechungslink kopieren|copy (meeting )?link)$' })) { continue }
+      $zu = $knoepfe | Where-Object { $_.Current.Name -match '(?i)^(schließen|close)$' } | Select-Object -First 1
+      if ($zu) { $zu.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Write-Log 'Neues Meeting: Fenster "Andere einladen" geschlossen'; return $true }
+    } catch { }
+  }
+  return $false
+}
 function Start-MeetNow {
   Start-Process 'msteams:'   # Hauptfenster nach vorne (startet Teams, falls es nicht laeuft)
   $ende = [DateTime]::Now.AddSeconds(20); $main = $null
@@ -567,7 +593,10 @@ function Start-MeetNow {
   $n = Invoke-ByName $main '(?i)^(kalender|calendar)\b'
   Write-Log "Neues Meeting: Kalender -> '$n'"
   $ende = [DateTime]::Now.AddSeconds(10); $n = $null
-  while (-not $n -and [DateTime]::Now -lt $ende) { Start-Sleep -Milliseconds 700; $n = Invoke-ByName (Find-TeamsMain) '(?i)jetzt besprechen|meet now' }
+  # Sichtbar steht "Jetzt besprechen"; seit einem Teams-Update (12/2026) heisst der Knopf fuer die Bedienungshilfe
+  # "Starten Sie sofort eine Teams-Besprechung." (englisch "Start a Teams meeting right away") -> beides suchen
+  $mMeet = '(?i)jetzt besprechen|meet now|sofort eine (teams-)?besprechung|(teams )?meeting right away'
+  while (-not $n -and [DateTime]::Now -lt $ende) { Start-Sleep -Milliseconds 700; $n = Invoke-ByName (Find-TeamsMain) $mMeet }
   if (-not $n) { Write-Log 'Neues Meeting: Knopf "Jetzt besprechen" nicht gefunden'; return $false }
   Write-Log "Neues Meeting: '$n' gedrueckt"
   # Teams fragt im Flyout noch "Besprechung starten" (je nach Version) - sonst kommt direkt der Beitrittsbildschirm
@@ -605,7 +634,7 @@ function Get-MeetingLink {
   try { Set-Clipboard -Value ' ' } catch { }
   $roster = $w.FindFirst($Scope::Descendants, (Cond 'roster-button')); $offen = $false
   try {
-    if ($roster) { $roster.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); $offen = $true }
+    if ($roster) { Invoke-Knopf $roster $true; $offen = $true }
     elseif (Invoke-ByName $w '(?i)^(personen|people|teilnehmer|participants)\b') { $offen = $true }
   } catch { }
   Start-Sleep -Milliseconds 1500
@@ -627,7 +656,7 @@ function Get-MeetingLink {
   $txt = try { Get-Clipboard -Raw } catch { '' }
   # Dialog schliessen (Esc im Meetingfenster), Personenliste wieder zu, Zwischenablage zurueck
   try { [void][Fenster]::SetForegroundWindow([IntPtr]$w.Current.NativeWindowHandle); Start-Sleep -Milliseconds 200; [System.Windows.Forms.SendKeys]::SendWait('{ESC}') } catch { }
-  if ($offen -and $roster) { try { Start-Sleep -Milliseconds 400; $roster.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() } catch { } }
+  if ($offen -and $roster) { try { Start-Sleep -Milliseconds 400; Invoke-Knopf $roster $false } catch { } }
   if ($null -ne $alt) { try { Set-Clipboard -Value $alt } catch { } }
   if ($txt -match 'https://teams\.(microsoft|live)\.com/\S+') { Write-Log 'Einladen: Link geholt'; return $Matches[0] }
   Write-Log 'Einladen: kein Link in der Zwischenablage'; return ''
@@ -704,6 +733,7 @@ function Join-Teams([switch]$Neu) {
   $ende = [DateTime]::Now.AddSeconds(45); $gedrueckt = $false
   Start-Sleep -Seconds 3
   while (-not $gedrueckt -and [DateTime]::Now -lt $ende) {
+    [void](Close-InviteDialog)
     if (Find-Meeting) { break }
     $pre = Find-Prejoin
     if ($pre) {
@@ -722,7 +752,7 @@ function Join-Teams([switch]$Neu) {
   # 10 s noch da, "Jetzt teilnehmen" erneut druecken. Insgesamt bis 75 s warten.
   $ende = [DateTime]::Now.AddSeconds(75); $w = $null; $erneut = [DateTime]::Now.AddSeconds(10)
   while (-not $w -and [DateTime]::Now -lt $ende) {
-    Start-Sleep -Milliseconds 700; $w = Find-Meeting
+    Start-Sleep -Milliseconds 700; [void](Close-InviteDialog); $w = Find-Meeting
     if (-not $w -and [DateTime]::Now -ge $erneut) {
       $erneut = [DateTime]::Now.AddSeconds(10)
       if (Find-Lobby) { break }
