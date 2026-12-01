@@ -32,7 +32,9 @@ namespace Raumsteuerung
                 if (handle == IntPtr.Zero)
                 {
                     handle = CreateJobObject(IntPtr.Zero, null);
-                    var ext = new EXT(); ext.Basic.LimitFlags = 0x2000;   // JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+                    // KILL_ON_JOB_CLOSE (0x2000) + BREAKAWAY_OK (0x800): OBS startet teams-steuerung.ps1 mit CREATE_BREAKAWAY_FROM_JOB
+                    // ausserhalb des Jobs - sonst endete die Virtuelle Kamera bei jedem Neustart des Programms mitten im Meeting
+                    var ext = new EXT(); ext.Basic.LimitFlags = 0x2000 | 0x800;
                     int len = Marshal.SizeOf(typeof(EXT)); IntPtr ptr = Marshal.AllocHGlobal(len);
                     Marshal.StructureToPtr(ext, ptr, false);
                     SetInformationJobObject(handle, 9, ptr, (uint)len);   // JobObjectExtendedLimitInformation

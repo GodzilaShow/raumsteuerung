@@ -462,6 +462,41 @@ function Invoke-Teams([string]$cmd) {
 # Startet OBS beim Anmelden und nach einem Absturz neu: im Infobereich, ohne "Abgesicherter Modus?"-Frage.
 # Ist der Raum gerade an (r5_room = 1), gleich mit Virtual Camera.
 $OBS = 'C:\Program Files\obs-studio\bin\64bit\obs64.exe'
+# OBS ausserhalb des Job-Objekts von Raumsteuerung.exe starten. Das Programm haengt seine Dienste an ein Job-Objekt
+# (endet es, endet Windows sie mit). Ohne Ausnahme beendete Windows auch OBS bei jedem Neustart des Programms
+# (Update, Absturz): Virtuelle Kamera mitten im Meeting weg, danach OBS-Absturz-Abfrage (Protokoll bis 01.12.2026:
+# 46 OBS-Starts, 36 Abfragen). CREATE_BREAKAWAY_FROM_JOB braucht im Job JOB_OBJECT_LIMIT_BREAKAWAY_OK (ab exe 1.9);
+# Klappt das nicht (die exe selbst laeuft schon in einem Job von Windows, wenn der Explorer sie startet - am Raum-PC
+# am 01.12.2026 so), startet der Explorer OBS ueber eine Verknuepfung: dann ist OBS ein Kind des Explorers.
+# Erst wenn beides scheitert, wie bisher mit Start-Process.
+Add-Type -Namespace Prozess -Name Start -MemberDefinition @'
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+public struct STARTUPINFO { public int cb; public string lpReserved, lpDesktop, lpTitle; public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags; public short wShowWindow, cbReserved2; public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError; }
+[StructLayout(LayoutKind.Sequential)]
+public struct PROCESS_INFORMATION { public IntPtr hProcess, hThread; public int dwProcessId, dwThreadId; }
+[DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+public static extern bool CreateProcess(string app, System.Text.StringBuilder cmd, IntPtr pa, IntPtr ta, bool inherit, uint flags, IntPtr env, string dir, ref STARTUPINFO si, out PROCESS_INFORMATION pi);
+[DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr h);
+'@
+function Start-UeberExplorer([string]$exe, [string]$arg, [string]$dir) {
+  try {
+    $lnk = Join-Path $env:TEMP 'raum5-obs-start.lnk'
+    $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+    $s.TargetPath = $exe; $s.Arguments = $arg; $s.WorkingDirectory = $dir; $s.WindowStyle = 7; $s.Save()   # 7 = minimiert
+    Start-Process explorer.exe -ArgumentList ('"' + $lnk + '"')
+    for ($i = 0; $i -lt 20; $i++) { Start-Sleep -Milliseconds 500; if (Get-Process obs64 -ErrorAction SilentlyContinue) { return $true } }
+  } catch { }
+  return $false
+}
+function Start-AusserhalbJob([string]$exe, [string]$arg, [string]$dir) {
+  $si = New-Object Prozess.Start+STARTUPINFO; $si.cb = [Runtime.InteropServices.Marshal]::SizeOf($si)
+  $pi = New-Object Prozess.Start+PROCESS_INFORMATION
+  $cmd = New-Object System.Text.StringBuilder ('"' + $exe + '" ' + $arg)
+  if ([Prozess.Start]::CreateProcess($null, $cmd, [IntPtr]::Zero, [IntPtr]::Zero, $false, 0x01000000, [IntPtr]::Zero, $dir, [ref]$si, [ref]$pi)) {
+    [void][Prozess.Start]::CloseHandle($pi.hProcess); [void][Prozess.Start]::CloseHandle($pi.hThread); return $true
+  }
+  return $false
+}
 function Skip-ObsCrashDialog {
   # Nach einem Absturz/Stromausfall fragt OBS trotz --disable-shutdown-check "Im abgesicherten Modus starten?" und
   # wartet. Abgesicherter Modus = ohne WebSocket -> Companion/Tablet ohne OBS. Also: "Im normalen Modus starten".
@@ -480,8 +515,11 @@ function Ensure-Obs {
   if (-not (Test-Path $OBS)) { if (-not $script:obsFehlt) { Write-Log "OBS nicht gefunden: $OBS"; $script:obsFehlt = $true }; return }
   $arg = '--minimize-to-tray --disable-shutdown-check'
   if ((Get-Var 'r5_room') -eq '1') { $arg += ' --startvirtualcam' }
-  Start-Process -FilePath $OBS -ArgumentList $arg -WorkingDirectory (Split-Path $OBS)   # OBS braucht sein Programmverzeichnis
-  Write-Log "OBS gestartet ($arg)"
+  # OBS braucht sein Programmverzeichnis als Arbeitsverzeichnis
+  if (Start-AusserhalbJob $OBS $arg (Split-Path $OBS)) { $wie = 'unabhaengig von Raumsteuerung.exe' }
+  elseif (Start-UeberExplorer $OBS $arg (Split-Path $OBS)) { $wie = 'ueber den Explorer, unabhaengig von Raumsteuerung.exe' }
+  else { Start-Process -FilePath $OBS -ArgumentList $arg -WorkingDirectory (Split-Path $OBS); $wie = 'im Job der exe - endet mit ihr' }
+  Write-Log "OBS gestartet ($arg; $wie)"
   for ($i = 0; $i -lt 10; $i++) { Start-Sleep -Seconds 1; Skip-ObsCrashDialog }   # Abfrage erscheint nach 1-5 s
 }
 
