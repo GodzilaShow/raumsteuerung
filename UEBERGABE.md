@@ -319,3 +319,25 @@ Quellen als Word-Datei `docs/Recherche-Kabellos-Publikumkamera-2026-10-23.docx`,
   `tools/mikrofone-companion.py` ergänzt: 1/4/3 sendet „aus“, 1/4/1 und 1/4/2 senden „an“.
 - Netz: Der Mobile Hotspot belegt 192.168.137.1. Dann bekommt Ethernet keine Adresse (169.254.x), RM-CR nicht erreichbar.
   Übergang: Hotspot aus, Ethernet statisch 192.168.137.10/24. Später Hotspot auf ein anderes Netz (z. B. 192.168.138.x) legen.
+
+## 30.11.–01.12.2026 – Nutzertest, Teams-Update, Selbsttest
+- **Nutzertest-Korrekturen (30.11.):** Kamera-Knopf nennt die Aktion („Kamera einschalten/ausschalten“), ein Wort
+  „Redner“ (Nur Redner, Am Rednerplatz), „Quelle“ → „Auf den Displays“ mit Hinweis „nur im Raum, nicht in Teams“,
+  Hilfe „Online hört man uns nicht“, „Schon ein Meeting-Link?“ → „Mit Einladung beitreten“.
+- **OBS:** `installieren.ps1` schaltet das Update-Fenster ab (`EnableAutoUpdates=false`, nur bei beendetem OBS) und
+  räumt Reste früherer Updates in `C:\Raumsteuerung` weg.
+- **Teams-Update 12/2026 (01.12.):** „Neues Teams-Meeting“ schlug fehl. Drei Ursachen, alle behoben (446380c):
+  Knopf heißt für UI Automation „Starten Sie sofort eine Teams-Besprechung.“; Fenster „Andere einladen“ verdeckte den
+  Auflegen-Knopf (wird beim Beitritt geschlossen); „Personen“/„Teilen“ sind Klappmenüs (`Invoke-Knopf`).
+- **Vorsorge:** Selbsttest nach jedem Teams-Update (`teams-selbsttest.txt`, von Hand `r5_tcmd = selbsttest`),
+  `teams-diagnose.txt` bei Fehlern, gelber IT-Hinweis auf der Tablet-Startseite, Ersatzweg-Text bei Startfehler.
+  Doku: `docs/WARTUNG-UND-RISIKEN.md`. Am Raum-PC: Selbsttest OK (Teams 26288.2004.5269.3420).
+- **Sperrbildschirm:** teams-steuerung erkennt die Sperre (LogonUI in der eigenen Sitzung) → Tablet „Raum-PC ist
+  gesperrt“, Bedienung gesperrt bis zur Anmeldung. Am Raum-PC 12:33/14:24/15:52 erkannt.
+- **Raumsteuerung.exe 1.8/1.9:** Status zeigt den Selbsttest; Job-Objekt erlaubt Ausbruch. OBS startet nicht mehr im
+  Job der exe (vorher endete OBS bei jedem Neustart der exe → Kamera weg, Absturz-Abfrage). **Am Raum-PC noch zu
+  prüfen:** Protokollzeile „OBS gestartet (…; über den Explorer, unabhängig …)“ und OBS-PID bleibt bei installieren.ps1.
+- **Tests:** `alle-tests.sh` mit eigenen Ports 8100/8180 (vorher hätten die Tests am Raum-PC das echte Companion
+  geschaltet!), Python-Suche unter Windows, Edge als Browser für Playwright (`npm i -g playwright-core` fehlt noch).
+- **AP2-Material:** `docs/AP2/` TESTPROTOKOLL, KI-NUTZUNG, FACHGESPRAECH, ZEITLEISTE; `docs/screenshots/` (9 Zustände,
+  `tools/screenshots.ps1`). SICHERHEIT.md: Risiko 10 (Meeting-Link in teams-info.json).
