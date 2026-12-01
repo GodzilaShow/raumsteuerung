@@ -18,7 +18,7 @@ Teams bekommt das Bild in **zwei Kanälen** (wie Teams Rooms):
 
 | Raum an, kein Meeting | Im Meeting | Präsentation wird gezeigt |
 |---|---|---|
-| ![](ui-1-raum-an-ohne-meeting.png) | ![](ui-2-im-meeting.png) | ![](ui-3-praesentation-wird-gezeigt.png) |
+| ![](screenshots/2-raum-an-ohne-meeting.png) | ![](screenshots/3-im-meeting.png) | ![](screenshots/4-praesentation-wird-gezeigt.png) |
 
 - „Raum starten“ → Kamera-Szene „Nur Redner“.
 - Großer Knopf **„Neues Teams-Meeting“** → `teams-steuerung.ps1` startet in Teams ein neues Meeting („Jetzt besprechen“,
