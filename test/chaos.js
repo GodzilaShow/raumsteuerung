@@ -1,7 +1,8 @@
 // Chaos-Test der Tablet-Seite: Störungen (Companion hängt, langsam, Verbindungsabbrüche, Kamera-Befehle
 // überholen sich / gehen verloren) und Hunderte zufällige Tipps. Danach muss sich alles wieder fangen.
 // Mock wie bei functional.js (node test/mock-companion.js --config …). Aufruf: NODE_PATH=$(npm root -g) node test/chaos.js [Seed]
-const { chromium } = require('playwright');
+// playwright (mit eigenem Chromium) oder playwright-core (nutzt den installierten Edge, z. B. auf dem Raum-PC)
+const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('playwright-core'); } })();
 const API = 'http://127.0.0.1:' + (process.env.API_PORT || 8000);
 const PAGE = 'http://127.0.0.1:' + (process.env.PAGE_PORT || 8080) + '/?companion=' + encodeURIComponent(API);
 const SEED = +process.argv[2] || 20261020, STEPS = +process.env.CHAOS_STEPS || 500;
@@ -22,7 +23,7 @@ const camStuck = log => {
 
 (async () => {
   await set(NOFAULT + '&obs:scene_active=Nur Redner&r5_vol_db=-1300&r5_live=1&r5_room=0&r5_t_in=0&r5_t_mode=kamera&r5_t_share=0&r5_t_status=');
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(() => chromium.launch());
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(() => chromium.launch()).catch(() => chromium.launch({ channel: 'msedge' }));
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
   const p = await ctx.newPage();
   const errs = [];

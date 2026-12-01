@@ -2,6 +2,8 @@
 """Prüft Raum5_Companion.companionconfig gegen die Tablet-Seite.
 Aufruf: python3 -I test/check-companion-config.py"""
 import gzip, json, re, sys, os
+# Windows-Konsole (cp1252) kann ✔/✘ nicht ausgeben -> immer UTF-8
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 d = json.load(gzip.open(os.path.join(root, 'Raum5_Companion.companionconfig'), 'rt', encoding='utf-8'))
 html = open(os.path.join(root, 'Raumsteuerung', 'raumsteuerung.html'), encoding='utf-8').read()

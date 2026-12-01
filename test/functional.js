@@ -1,6 +1,7 @@
 // Funktionstest der Tablet-Seite gegen den Mock (node test/mock-companion.js muss laufen).
 // Aufruf: NODE_PATH=$(npm root -g) node test/functional.js
-const { chromium } = require('playwright');
+// playwright (mit eigenem Chromium) oder playwright-core (nutzt den installierten Edge, z. B. auf dem Raum-PC)
+const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('playwright-core'); } })();
 const API = 'http://127.0.0.1:' + (process.env.API_PORT || 8000);
 const PAGE = 'http://127.0.0.1:' + (process.env.PAGE_PORT || 8080) + '/?companion=' + encodeURIComponent(API);
 let ok = 0, bad = 0;
@@ -10,7 +11,7 @@ const set = (q) => fetch(API + '/_test/set?' + q);
 const clear = () => fetch(API + '/_test/clear');
 (async () => {
   await set('obs:scene_active=Alles im Blick&r5_vol_db=-1300&r5_live=1&r5_room=0&down=0');
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(() => chromium.launch());
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(() => chromium.launch()).catch(() => chromium.launch({ channel: 'msedge' }));
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
   const p = await ctx.newPage();
   const errs = [];

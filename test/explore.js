@@ -1,8 +1,9 @@
 // Screenshots + Layout-Prüfung aller Bildschirme. Aufruf: node test/explore.js <ausgabeordner> [tag]
-const { chromium } = require('playwright');
+// playwright (mit eigenem Chromium) oder playwright-core (nutzt den installierten Edge, z. B. auf dem Raum-PC)
+const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('playwright-core'); } })();
 const out = process.argv[2] || '.', tag = process.argv[3] || 'x';
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(() => chromium.launch());
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(() => chromium.launch()).catch(() => chromium.launch({ channel: 'msedge' }));
   for (const vp of [{ n: 'tabA9', w: 1067, h: 667, dpr: 1.8, touch: true }, { n: 'ipad', w: 1180, h: 820, dpr: 2, touch: true }, { n: 'full', w: 1280, h: 800, dpr: 1, touch: false }]) {
     const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.dpr, hasTouch: vp.touch });
     const p = await ctx.newPage();
