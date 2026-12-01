@@ -367,7 +367,7 @@ function Start-Share {
     if (-not $t) {
       try { Invoke-Knopf $w.FindFirst($Scope::Descendants, (Cond 'share-button')) $true } catch { }
       for ($i = 0; $i -lt 16 -and -not ($t = Find-ShareTray); $i++) { Start-Sleep -Milliseconds 250 }
-      if (-not $t) { Write-Log 'Teilen: Teilen-Menue geht nicht auf'; return $false }
+      if (-not $t) { Write-Log 'Teilen: Teilen-Menue geht nicht auf'; Save-TeamsDiagnose 'Teilen-Menue geht nicht auf'; return $false }
     }
     Start-Sleep -Milliseconds 400
     # nur der Inhalt (kein Sprecher-Ausschnitt darueber), Ton nach Einstellung
@@ -568,6 +568,34 @@ function Find-TeamsMain {
   }
   return $best
 }
+# ---------- Diagnose nach Teams-Updates ----------
+# Findet ein Schritt seinen Knopf nicht (Microsoft benennt die Oberflaeche bei Updates um), alle Bedienelemente
+# der Teams-Fenster mit Name, Kennung und Bedienart in teams-diagnose.txt schreiben. Damit ist die Ursache ohne
+# Nachstellen zu sehen (welcher Knopf heisst jetzt wie). Hoechstens alle 2 Minuten (dauert einige Sekunden).
+$diagDatei = Join-Path $PSScriptRoot 'teams-diagnose.txt'; $script:lastDiag = [DateTime]::MinValue
+function Get-TeamsVersion { try { return [string](Get-AppxPackage -Name MSTeams -ErrorAction Stop | Select-Object -First 1).Version } catch { return '?' } }
+function Save-TeamsDiagnose([string]$grund) {
+  if (([DateTime]::Now - $script:lastDiag).TotalMinutes -lt 2) { return }
+  $script:lastDiag = [DateTime]::Now
+  try {
+    $z = New-Object System.Collections.Generic.List[string]
+    $z.Add('Teams-Diagnose ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')); $z.Add("Grund: $grund"); $z.Add('Teams-Version: ' + (Get-TeamsVersion)); $z.Add('')
+    $typen = 'Button', 'SplitButton', 'MenuItem', 'ListItem', 'TabItem', 'Hyperlink', 'CheckBox', 'Group', 'Text', 'Edit'
+    foreach ($w in Get-TeamsWindows) {
+      $z.Add("=== Fenster: '$($w.Current.Name)' $($w.Current.BoundingRectangle)")
+      foreach ($el in $w.FindAll($Scope::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+        try {
+          $c = $el.Current; if (-not $c.Name -and -not $c.AutomationId) { continue }
+          $typ = $c.ControlType.ProgrammaticName -replace '^ControlType.', ''; if ($typen -notcontains $typ) { continue }
+          $p = ($el.GetSupportedPatterns() | ForEach-Object { $_.ProgrammaticName -replace 'PatternIdentifiers.Pattern$', '' }) -join ','
+          $z.Add(("  [{0}] '{1}' id={2} {3}{4}" -f $typ, $c.Name, $c.AutomationId, $p, $(if (-not $c.IsEnabled) { ' (inaktiv)' } else { '' })))
+        } catch { }
+      }
+    }
+    [IO.File]::WriteAllLines($diagDatei, $z, (New-Object Text.UTF8Encoding($true)))
+    Write-Log "Diagnose gespeichert: teams-diagnose.txt ($grund)"
+  } catch { Write-Log ('Diagnose fehlgeschlagen: ' + $_.Exception.Message) }
+}
 # Nach "Jetzt besprechen" zeigt Teams im Meetingfenster "Andere einladen" (Besprechungslink kopieren /
 # Teilnehmende hinzufuegen). Solange das offen ist, sieht die Bedienungshilfe keinen Auflegen-Knopf -> der Raum
 # gaelte als "nicht im Meeting" (01.12.2026: "Teams-Start fehlgeschlagen"). Daher beim Beitritt schliessen;
@@ -589,7 +617,7 @@ function Start-MeetNow {
   Start-Process 'msteams:'   # Hauptfenster nach vorne (startet Teams, falls es nicht laeuft)
   $ende = [DateTime]::Now.AddSeconds(20); $main = $null
   while (-not $main -and [DateTime]::Now -lt $ende) { Start-Sleep -Milliseconds 800; $main = Find-TeamsMain }
-  if (-not $main) { Write-Log 'Neues Meeting: Teams-Hauptfenster nicht gefunden'; return $false }
+  if (-not $main) { Write-Log 'Neues Meeting: Teams-Hauptfenster nicht gefunden'; Save-TeamsDiagnose 'Teams-Hauptfenster nicht gefunden'; return $false }
   $n = Invoke-ByName $main '(?i)^(kalender|calendar)\b'
   Write-Log "Neues Meeting: Kalender -> '$n'"
   $ende = [DateTime]::Now.AddSeconds(10); $n = $null
@@ -597,7 +625,7 @@ function Start-MeetNow {
   # "Starten Sie sofort eine Teams-Besprechung." (englisch "Start a Teams meeting right away") -> beides suchen
   $mMeet = '(?i)jetzt besprechen|meet now|sofort eine (teams-)?besprechung|(teams )?meeting right away'
   while (-not $n -and [DateTime]::Now -lt $ende) { Start-Sleep -Milliseconds 700; $n = Invoke-ByName (Find-TeamsMain) $mMeet }
-  if (-not $n) { Write-Log 'Neues Meeting: Knopf "Jetzt besprechen" nicht gefunden'; return $false }
+  if (-not $n) { Write-Log 'Neues Meeting: Knopf "Jetzt besprechen" nicht gefunden'; Save-TeamsDiagnose 'Knopf Jetzt besprechen nicht gefunden'; return $false }
   Write-Log "Neues Meeting: '$n' gedrueckt"
   # Teams fragt im Flyout noch "Besprechung starten" (je nach Version) - sonst kommt direkt der Beitrittsbildschirm
   $ende = [DateTime]::Now.AddSeconds(6)
@@ -659,7 +687,7 @@ function Get-MeetingLink {
   if ($offen -and $roster) { try { Start-Sleep -Milliseconds 400; Invoke-Knopf $roster $false } catch { } }
   if ($null -ne $alt) { try { Set-Clipboard -Value $alt } catch { } }
   if ($txt -match 'https://teams\.(microsoft|live)\.com/\S+') { Write-Log 'Einladen: Link geholt'; return $Matches[0] }
-  Write-Log 'Einladen: kein Link in der Zwischenablage'; return ''
+  Write-Log 'Einladen: kein Link in der Zwischenablage'; Save-TeamsDiagnose 'Einladen: kein Link'; return ''
 }
 # Wartende zaehlen: "Zulassen"-Knoepfe (Hinweis im Meeting, Personenliste) oder "Wartebereich (3)"
 function Get-LobbyCount {
@@ -766,7 +794,7 @@ function Join-Teams([switch]$Neu) {
     [void](Set-Var 'r5_t_status' 'warten: Wartebereich'); $script:wartenSeit = [DateTime]::Now; return $false
   }
   if (-not $w) {
-    Write-Log 'Beitritt fehlgeschlagen (kein Meetingfenster)'; [void](Set-Var 'r5_t_status' 'fehler: Teams reagiert nicht')
+    Write-Log 'Beitritt fehlgeschlagen (kein Meetingfenster)'; Save-TeamsDiagnose 'Beitritt: kein Meetingfenster'; [void](Set-Var 'r5_t_status' 'fehler: Teams reagiert nicht')
     # Kommt das Meeting doch noch (Teams langsam), behandelt die Hauptschleife es wie "eingelassen" (Status leer,
     # "Nur Redner") - sonst stuende auf dem Tablet im laufenden Meeting weiter "Teams reagiert nicht"
     $script:spaetSeit = [DateTime]::Now
@@ -792,7 +820,7 @@ if ($Befehl -eq 'join') { [void](Join-Teams); $s = Get-TeamsState; 'Im Meeting: 
 if ($Befehl) { [void](Invoke-Teams $Befehl); Start-Sleep -Milliseconds 800; $s = Get-TeamsState; 'Im Meeting: {0}  Mikro stumm: {1}  Bild an: {2}' -f $s.In, $s.Mute, $s.Video; exit 0 }
 
 # ---------- Hauptschleife ----------
-Write-Log ('Start Teams-Steuerung, Companion ' + $Companion + ', Benutzer ' + $env:USERNAME)
+Write-Log ('Start Teams-Steuerung, Companion ' + $Companion + ', Benutzer ' + $env:USERNAME + ', Teams ' + (Get-TeamsVersion))
 # Befehl, der vor dem Start liegen geblieben ist (z. B. Tablet getippt, als das Skript nicht lief), verwerfen -
 # sonst tritt Teams nach der naechsten Anmeldung/Neustart unerwartet dem Meeting bei
 $alt = Get-Var 'r5_tcmd'
@@ -850,7 +878,7 @@ while ($true) {
           if ($cmd -eq 'share_off') { [void](Stop-Share); if ((Get-Var 'r5_t_status') -like 'fehler*') { [void](Set-Var 'r5_t_status' '') } }
           elseif (Start-Share) { [void](Set-Var 'r5_t_status' ''); Set-PeopleScene }
           else {
-            Close-ShareTray; [void](Set-Var 'r5_t_status' $(if ($script:keinSchirm) { 'fehler: kein Teilen-Bildschirm' } else { 'fehler: Präsentation teilen' })) }
+            Save-TeamsDiagnose 'Praesentation zeigen fehlgeschlagen'; Close-ShareTray; [void](Set-Var 'r5_t_status' $(if ($script:keinSchirm) { 'fehler: kein Teilen-Bildschirm' } else { 'fehler: Präsentation teilen' })) }
           $nextState = [DateTime]::MinValue
         }
         elseif ($IDS.ContainsKey($cmd)) { [void](Invoke-Teams $cmd); $nextState = [DateTime]::MinValue }

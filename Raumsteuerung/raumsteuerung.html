@@ -3132,7 +3132,7 @@ function setLive(on) {
   else if (!T.inMeeting && /^warten/i.test(T.status)) { txt = 'Wartet auf Einlass'; sub = 'Der Raum steht im Teams-Wartebereich – der Organisator muss ihn zulassen.'; kind = 'warn'; }
   else if (joining) { txt = 'Teams startet …'; sub = 'Gleich sehen die Online-Teilnehmer den Raum.'; kind = 'off'; }
   else if (!T.inMeeting && /^fehler: nicht eingelassen/i.test(T.status)) { txt = 'Nicht eingelassen'; sub = 'Niemand hat den Raum in Teams zugelassen. Erneut „Neues Teams-Meeting“ tippen.'; kind = 'warn'; }
-  else if (!T.inMeeting && /^fehler/i.test(T.status)) { txt = 'Teams-Start fehlgeschlagen'; sub = 'Oben „Neues Teams-Meeting“ tippen.'; kind = 'warn'; }
+  else if (!T.inMeeting && /^fehler/i.test(T.status)) { txt = 'Teams-Start fehlgeschlagen'; sub = 'Erneut oben tippen – oder am Rednerplatz in Teams „Jetzt besprechen“ klicken, das Tablet übernimmt.'; kind = 'warn'; }   // Ersatzweg, falls ein Teams-Update die Automatik stört
   else if (!T.inMeeting) { txt = 'Nur im Raum'; sub = 'Kein Teams-Meeting – online sieht niemand den Raum.'; kind = 'off'; }
   // „Präsentation zeigen“ ging nicht (kein Teilen-Bildschirm o. ä.) -> von Hand in Teams teilen; Kamera/Mikro laufen weiter
   else if (/^fehler: (kein teilen|präsentation)/i.test(T.status)) { txt = 'Präsentation nicht geteilt'; sub = 'Am Rednerplatz in Teams „Teilen“ tippen und den Bildschirm wählen.'; kind = 'warn'; }
