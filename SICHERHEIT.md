@@ -1,6 +1,6 @@
 # Raumsteuerung Sitzungszimmer 5 – Sicherheit und Netzwerk
 
-Stand 13.10.2026, Netz-Teil an `docs/NETZPLAN.md` (26.10.) angepasst. Für IT und Projektleitung: wer mit wem spricht, über welche Ports, mit welchen Rechten,
+Stand 13.10.2026, Netz-Teil an `docs/NETZPLAN.md` (26.10.) angepasst, Teams-Teil und Risiken 6/9/10 am 01.12.2026. Für IT und Projektleitung: wer mit wem spricht, über welche Ports, mit welchen Rechten,
 welche Risiken bestehen und was vor dem Echtbetrieb zu tun ist.
 
 ## Kurzfassung
@@ -46,8 +46,10 @@ Teams ──Internet──► Microsoft 365 (Raumkonto)
 | OBS | angemeldeter Benutzer | keins; WebSocket-Passwort lokal in OBS |
 | RM-CR | – | RCP ohne Login; Weboberfläche des Geräts mit eigenem Login |
 
-Was teams-steuerung **kann**: Mikro und Kamera des Raums in Teams umschalten, Meeting verlassen.
-Was es **nicht kann**: Meetings beitreten, zuhören/zusehen, Chats lesen, andere Teilnehmer steuern.
+Was teams-steuerung **kann** (Stand 01.12.2026): ein neues Meeting starten („Jetzt besprechen“), einem Link
+beitreten, Mikro und Kamera des Raums umschalten, den Bildschirm teilen, Wartende zulassen, den Meeting-Link über
+die Zwischenablage holen (für den QR-Code „Einladen“), Meeting verlassen. Dazu ein Selbsttest nach Teams-Updates.
+Was es **nicht kann**: zuhören/zusehen, Chats lesen, andere Teilnehmer steuern, Anmeldedaten lesen.
 
 ## Risiken und Maßnahmen
 
@@ -58,10 +60,11 @@ Was es **nicht kann**: Meetings beitreten, zuhören/zusehen, Chats lesen, andere
 | 3 | Firewall-Regeln 8080/8000 gelten für alle Adressen der Profile Privat/Domäne | Regeln auf das AV-Subnetz beschränken: `Set-NetFirewallRule -DisplayName 'Raumsteuerung Port *' -Profile Any -RemoteAddress 192.168.55.0/24`. Achtung: heute auch aus dem Landkreis-Netz (Profil Domain) erreichbar | offen |
 | 4 | RM-CR per RCP ohne Login steuerbar | RM-CR nur im AV-Netz (Ether1, keine 3. Netzwerkkarte nötig – `docs/NETZPLAN.md`), nie im Verwaltungsnetz | offen (Hardware) |
 | 5 | (erledigt 22.10.2026) Dienste liefen als SYSTEM – laufen jetzt als angemeldeter Benutzer über Raumsteuerung.exe | – | erledigt |
-| 6 | teams-steuerung braucht einen angemeldeten Benutzer → automatische Anmeldung des Raumkontos | Raumkonto mit minimalen Rechten, keine Laufwerke/Freigaben, Bildschirmsperre aus Sicht des Raums abwägen | offen |
+| 6 | teams-steuerung braucht einen angemeldeten, **entsperrten** Benutzer → automatische Anmeldung des Raumkontos | Raumkonto mit minimalen Rechten, keine Laufwerke/Freigaben. Ist der PC gesperrt, zeigt das Tablet „Raum-PC ist gesperrt“ und sperrt die Bedienung, bis jemand sich anmeldet (seit 01.12.2026). Automatische Sperre nach Leerlauf mit der IT abstimmen | teilweise |
 | 7 | **Windows-Internetfreigabe (ICS)** auf dem Test-Laptop (Ethernet 192.168.137.1 = ICS-Standard): Laptop verteilt im RM-CR-Netz IP-Adressen (DHCP) und routet ins Internet. Bei Verbindung mit dem Verwaltungsnetz → fremder DHCP-Server | Im Raum **kein ICS**. RM-CR, RM-TT und Raum-PC mit festen Adressen bzw. DHCP-Reservierung im AV-Netz | prüfen |
 | 8 | Dante/RM-Netz (RM-CR ↔ RM-TT) erzeugt Multicast- und PTP-Verkehr | Eigenes VLAN/Switch; bei Managed Switch IGMP-Snooping an, Energy Efficient Ethernet (EEE) aus | offen (Hardware) |
-| 9 | Teams-Updates können Button-Kennungen ändern → Tablet-Leiste wirkungslos (kein Sicherheitsrisiko) | Nach Teams-Updates kurz testen; Kennungen in `teams-steuerung.ps1` (`$IDS`) | Betrieb |
+| 9 | Teams-Updates können Button-Kennungen ändern → Tablet-Leiste wirkungslos (kein Sicherheitsrisiko) | Automatischer Selbsttest nach jedem Teams-Update, Diagnose-Datei, Hinweis auf dem Tablet – `docs/WARTUNG-UND-RISIKEN.md` | erledigt (01.12.2026) |
+| 10 | `teams-info.json` (Port 8080, ohne Anmeldung) enthält den Link des laufenden Meetings → wer im selben Netz ist, kann ihn lesen | Wie Risiko 2: eigenes AV-Netz. Die Datei wird beim Meeting-Ende geleert. Ob Externe im Wartebereich landen, regelt die Teams-Richtlinie des Landkreises (mit IT klären) | offen (Hardware) |
 
 ## Daten und Protokolle
 

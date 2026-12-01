@@ -1,18 +1,37 @@
 # AP2 – Stand der Projektdokumentation
 
-| Kapitel | Stand | Seiten | Offen |
+Stand: 01.12.2026.
+
+## Zuerst (blockiert alles andere)
+
+1. **Projektantrag aus PAO** (Text und Zeitplan) ins Repo legen: `docs/AP2/Projektantrag.pdf` oder als Text.
+   Ohne ihn ist unklar, welcher Teil des Repos die 40-Stunden-Projektleistung ist.
+2. **KI-Nutzung mit der IHK klären** (Niklas Frütel, 0541 353-446): 187 von 191 Commits sind mit Claude
+   entstanden. Frage: Wie offenlegen, was zählt als Eigenleistung? → `docs/AP2/KI-NUTZUNG.md`
+
+## Kapitel
+
+| Kapitel | Stand | Material im Repo | Offen |
 |---|---|---|---|
 | 0 Deckblatt, Verzeichnisse | fehlt | – | Prüfungsnummer, Ausbilder |
-| 1 Einleitung | Gliederung + Stichpunkte | – | genehmigter Antrag (Titel, Ziel, Abgrenzung) |
-| 2 Projektplanung | fehlt | – | Stunden-Soll aus dem Antrag |
-| 3 Analyse | fehlt | – | Ticketzahlen belegen, Personalkostensatz |
-| 4 Entwurf / Entscheidungen | Material im Repo (NETZPLAN, SICHERHEIT) | – | Nutzwertanalyse |
-| 5 Umsetzung | Material im Repo | – | Auswahl der wichtigsten Schritte |
-| 6 Qualitätssicherung | Material im Repo (Tests) | – | Testprotokoll mit echter Hardware |
-| 7 Einführung / Übergabe | Material (ANLEITUNG) | – | Einweisung durchführen |
-| 8 Fazit | fehlt | – | Ist-Stunden |
-| Anhang | Material im Repo | – | Auswahl |
+| 1 Einleitung | Gliederung + Stichpunkte | `UEBERGABE.md` (Ausgangslage) | genehmigter Antrag (Titel, Ziel, Abgrenzung) |
+| 2 Projektplanung | fehlt | Git-Historie (Daten der Arbeitstage) | Stunden-Soll aus dem Antrag |
+| 3 Analyse | fehlt | `docs/AP2/FACHGESPRAECH.md` Fragen 3, 20 | Ticketzahlen, Personalkostensatz, Angebote AN26-0893/0926 |
+| 4 Entwurf / Entscheidungen | Material | `docs/NETZPLAN.md`, `SICHERHEIT.md`, `TECHNIK.md` „Warum so gebaut“ | Nutzwertanalyse |
+| 5 Umsetzung | Material | `TECHNIK.md`, `docs/KONTEXT-Raum-PC.md` | Auswahl der wichtigsten Schritte |
+| 6 Qualitätssicherung | **Material fertig** | `docs/AP2/TESTPROTOKOLL.md` (T1–T8, Auswertung 22.10.–01.12.) | Hardware-Tests H1–H6, Playwright-Tests nachholen |
+| 7 Einführung / Übergabe | Material | `ANLEITUNG.txt`, Kurzanleitung (PDF), `docs/WARTUNG-UND-RISIKEN.md` | Einweisung durchführen |
+| 8 Fazit | fehlt | `docs/AP2/TESTPROTOKOLL.md` Abschnitt 3 (Soll-Ist Qualität) | Ist-Stunden |
+| Anhang | Material | Netzplan, Testprotokoll, KI-Tabelle, Screenshots | Auswahl |
+
+## Vorbereitung Fachgespräch
+
+`docs/AP2/FACHGESPRAECH.md`: 25 Fragen mit Stichpunkten und Fundstellen, Übungsplan.
+
+## Technischer Stand (01.12.2026)
+
+- Teams-Steuerung nach Teams-Update repariert, Selbsttest nach Updates, Sperr-Hinweis am Tablet.
+- Tests: Companion-Konfiguration 55/55; Tablet- und Chaos-Test brauchen Playwright (`npm i -g playwright-core`).
+- Offen (Hardware): Displays, Matrix, PTZ, AV-Netz 192.168.55.0/24, Kiosk am echten Tablet.
 
 Dokument (Gerüst mit Leitfragen): https://claude.ai/artifact/8xyc9nko2rwYG1Jpyn27Z6
-
-Wichtig zuerst: **Projektantrag aus PAO** (Text und Zeitplan) ins Repo legen: `docs/AP2/Projektantrag.pdf` oder als Text.
