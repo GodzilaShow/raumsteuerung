@@ -244,6 +244,8 @@ h2{margin:0;font-size:21px;font-weight:600}
 </ol>
 </div>
 </div>
+<!-- Selbsttest nach Teams-Update gescheitert (teams-steuerung.ps1 -> teams-info.json „selftest“): Hinweis fuer die IT -->
+<div id="selbstWarn" hidden style="margin:0 64px 14px;padding:12px 16px;border-radius:4px;background:#fff4e0;border:1px solid #f0c36d;font-size:16px;line-height:1.45;color:#6b4a00"><b style="font-size:inherit">Hinweis für die IT (2020):</b> Nach einem Teams-Update klappt die Automatik nicht mehr (<span id="selbstWarnSchritt"></span>). Meetings gehen weiter: am Rednerplatz in Teams „Jetzt besprechen“ klicken.</div>
 <div style="padding:0 64px 36px;font-size:17px;color:var(--muted)">Probleme? IT-Service anrufen: <b style="color:var(--blue)">2020</b></div>
 </section>
 
@@ -3149,7 +3151,9 @@ function pollInfo() {
     if (!j) return;
     var link = typeof j.link === 'string' ? j.link : '', wait = parseInt(j.wait, 10) || 0;
     if (link !== (T.link || '') || wait !== (T.wait || 0)) { T.link = link; T.wait = wait; render(); }
-    $('#dlgLock').classList.toggle('show', j.locked === true);   // Raum-PC gesperrt -> Tablet wartet, bis er entsperrt ist
+    $('#dlgLock').classList.toggle('show', j.locked === true);
+    var st = typeof j.selftest === 'string' ? j.selftest : '';   // Selbsttest nach Teams-Update gescheitert
+    $('#selbstWarn').hidden = !st; $('#selbstWarnSchritt').textContent = st;   // Raum-PC gesperrt -> Tablet wartet, bis er entsperrt ist
   }, function () {});
 }
 function poll() {

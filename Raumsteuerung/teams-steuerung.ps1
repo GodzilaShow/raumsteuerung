@@ -643,9 +643,10 @@ function Start-MeetNow {
 # ---------- Einladen: Meeting-Link + Wartebereich (fuer das Tablet, Datei teams-info.json) ----------
 $infoDatei = Join-Path $PSScriptRoot 'teams-info.json'
 # locked: Raum-PC gesperrt (Sperrbildschirm) - Teams laesst sich dann nicht bedienen, das Tablet zeigt einen Hinweis
-$script:info = @{ link = ''; wait = 0; locked = $false }; $script:infoText = ''
+# selftest: Schritt, an dem der letzte Selbsttest scheiterte ('' = in Ordnung) -> Hinweis fuer die IT auf dem Tablet
+$script:info = @{ link = ''; wait = 0; locked = $false; selftest = '' }; $script:infoText = ''
 function Write-TeamsInfo {
-  $t = '{"link":"' + ($script:info.link -replace '[\\"]', '') + '","wait":' + [int]$script:info.wait + ',"locked":' + $(if ($script:info.locked) { 'true' } else { 'false' }) + '}'
+  $t = '{"link":"' + ($script:info.link -replace '[\\"]', '') + '","wait":' + [int]$script:info.wait + ',"locked":' + $(if ($script:info.locked) { 'true' } else { 'false' }) + ',"selftest":"' + ($script:info.selftest -replace '[\\"]', '') + '"}'
   if ($t -eq $script:infoText) { return }
   try { [IO.File]::WriteAllText($infoDatei, $t, (New-Object Text.UTF8Encoding($false))); $script:infoText = $t } catch { }
 }
@@ -809,6 +810,66 @@ function Join-Teams([switch]$Neu) {
   return $true
 }
 
+# ---------- Selbsttest nach Teams-Updates ----------
+# Microsoft aendert die Teams-Oberflaeche mit Updates (12/2026: drei Knoepfe auf einmal). Damit das nicht erst im
+# Meeting auffaellt, prueft die Steuerung nach jedem Teams-Update selbst den ganzen Ablauf: Neues Meeting ->
+# Link fuer "Einladen" -> Praesentation zeigen/beenden -> Verlassen. Nur wenn der Raum seit 15 min aus ist, der
+# PC nicht gesperrt und kein Meeting laeuft; schaltet jemand den Raum ein, bricht der Test ab.
+# Ergebnis in teams-selbsttest.txt (Version|ok/fehler|Zeit|Schritt). Ist alles gut, merkt niemand etwas; bei
+# einem Fehler zeigt das Tablet auf der Startseite einen Hinweis fuer die IT (teams-info.json "selftest") und
+# teams-diagnose.txt enthaelt die neuen Knopfnamen. Nach einem Fehler wird nach 24 h und nach jedem Neustart der
+# Steuerung (z. B. nach installieren.ps1 mit der Korrektur) erneut geprueft.
+$selbstDatei = Join-Path $PSScriptRoot 'teams-selbsttest.txt'
+function Read-Selbsttest {
+  try { $t = ([IO.File]::ReadAllText($selbstDatei)).Trim() -split '\|' } catch { $t = @() }
+  return @{ Version = [string]$t[0]; Ergebnis = [string]$t[1]; Zeit = [string]$t[2]; Schritt = [string]$t[3] }
+}
+function Get-SelbsttestGrund {
+  $st = Read-Selbsttest; $v = Get-TeamsVersion
+  if ($v -eq '?') { return '' }
+  if ($st.Version -ne $v) { if ($st.Version) { return "Teams-Update $($st.Version) -> $v" } else { return 'erster Test' } }
+  if ($st.Ergebnis -eq 'fehler') {
+    if ($script:selbstNachStart) { return 'erneut nach Neustart der Steuerung' }
+    $z = [DateTime]::MinValue
+    if ([DateTime]::TryParse($st.Zeit, [ref]$z) -and ([DateTime]::Now - $z).TotalHours -ge 24) { return 'erneut nach 24 h' }
+  }
+  return ''
+}
+function Test-RaumAn { if ($VonHand) { return $false }; return ((Get-Var 'r5_room') -match '^(1|true|on)$') }
+function Test-TeamsAutomatik([string]$anlass, [switch]$VonHand) {   # -VonHand: auch bei Raum an, kein Abbruch
+  $script:selbstNachStart = $false
+  $v = Get-TeamsVersion
+  Write-Log "Selbsttest ($anlass), Teams ${v}: Start"
+  $schritt = ''; $abbruch = $false
+  try {
+    if (-not (Join-Teams -Neu)) { $schritt = 'Neues Teams-Meeting' }
+    elseif (Test-RaumAn) { $abbruch = $true }
+    else {
+      Start-Sleep -Seconds 3
+      if (-not (Get-MeetingLink)) { $schritt = 'Einladen (Meeting-Link)' }
+      elseif (Test-RaumAn) { $abbruch = $true }
+      elseif (Start-Share) {
+        Start-Sleep -Seconds 3; [void](Stop-Share); Start-Sleep -Seconds 2
+        if ((Get-TeamsState).Share) { $schritt = 'Präsentation beenden' }
+      }
+      elseif ($script:keinSchirm) { Close-ShareTray; Write-Log 'Selbsttest: Praesentation uebersprungen (kein Teilen-Bildschirm, Displays aus?)' }
+      else { Close-ShareTray; $schritt = 'Präsentation zeigen' }
+    }
+  } catch { $schritt = 'Skriptfehler: ' + $_.Exception.Message }
+  # Immer aufraeumen: Meeting verlassen, Kamera-Szene zurueck, Status leeren
+  if ((Get-TeamsState).In) {
+    [void](Invoke-Teams 'leave'); Start-Sleep -Seconds 3
+    if (-not $schritt -and -not $abbruch -and (Get-TeamsState).In) { $schritt = 'Verlassen' }
+  }
+  Set-PauseScene; [void](Set-Var 'r5_t_status' '')
+  if ($abbruch) { Write-Log 'Selbsttest abgebrochen: Raum wurde eingeschaltet (spaeter erneut)'; return }
+  if ($schritt) { $script:lastDiag = [DateTime]::MinValue; Save-TeamsDiagnose "Selbsttest: $schritt" }
+  $erg = if ($schritt) { 'fehler' } else { 'ok' }
+  try { [IO.File]::WriteAllText($selbstDatei, (($v, $erg, (Get-Date -Format 'yyyy-MM-dd HH:mm'), $schritt) -join '|')) } catch { }
+  $script:info.selftest = $schritt; Write-TeamsInfo
+  Write-Log $(if ($schritt) { "Selbsttest FEHLER bei: $schritt (Details in teams-diagnose.txt)" } else { "Selbsttest OK (Teams $v)" })
+}
+
 # ---------- Testaufrufe ----------
 if ($Status) { $s = Get-TeamsState; 'Im Meeting: {0}  Mikro stumm: {1}  Bild an: {2}  Teilt: {3}  Menue offen: {4}  Modus: {5}' -f $s.In, $s.Mute, $s.Video, $s.Share, $s.Menue, $(if ($Teilen) { 'teilen' } else { 'kamera' }); exit 0 }
 if ($Befehl -in 'share_on', 'share_off') { [void]$(if ($Befehl -eq 'share_on') { Start-Share } else { Stop-Share }); $s = Get-TeamsState; 'Im Meeting: {0}  Teilt: {1}' -f $s.In, $s.Share; exit 0 }
@@ -828,6 +889,8 @@ if ($alt) { [void](Set-Var 'r5_tcmd' ''); Write-Log "Alter Befehl beim Start ver
 $script:linkVersucht = $false; $script:nextLobby = [DateTime]::MinValue; Write-TeamsInfo
 $script:abgemeldet = $false; $script:nextAbm = [DateTime]::MinValue; $script:nextSperre = [DateTime]::MinValue
 $sitzung = (Get-Process -Id $PID).SessionId
+$script:selbstNachStart = $true; $script:nextSelbst = [DateTime]::Now.AddMinutes(1); $script:raumAusSeit = $null
+$st0 = Read-Selbsttest; if ($st0.Ergebnis -eq 'fehler') { $script:info.selftest = $st0.Schritt; Write-TeamsInfo }
 $script:wartenSeit = $null; $script:spaetSeit = $null; $script:lastLobby = [DateTime]::MinValue; $script:leaveZeit = [DateTime]::MinValue; $script:wegSeit = $null
 $last = @{}; $lastPush = [DateTime]::MinValue; $nextState = [DateTime]::MinValue; $companionOk = $true; $script:lastClose = [DateTime]::MinValue; $script:lastObs = [DateTime]::MinValue
 while ($true) {
@@ -837,6 +900,16 @@ while ($true) {
       $script:nextSperre = [DateTime]::Now.AddSeconds(2)
       $g = [bool](Get-Process LogonUI -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq $sitzung })
       if ($g -ne $script:info.locked) { $script:info.locked = $g; Write-Log $(if ($g) { 'Raum-PC gesperrt' } else { 'Raum-PC entsperrt' }); Write-TeamsInfo }
+    }
+    # Selbsttest nach Teams-Update (alle 5 min pruefen, ob noetig und ob der Raum lange genug aus ist)
+    if ([DateTime]::Now -ge $script:nextSelbst) {
+      $script:nextSelbst = [DateTime]::Now.AddMinutes(5)
+      $raum = Get-Var 'r5_room'
+      if ($raum -match '^(1|true|on)$') { $script:raumAusSeit = $null } elseif ($null -ne $raum -and -not $script:raumAusSeit) { $script:raumAusSeit = [DateTime]::Now }
+      if ($script:raumAusSeit -and ([DateTime]::Now - $script:raumAusSeit).TotalMinutes -ge 15 -and -not $script:info.locked -and -not $script:abgemeldet) {
+        $grund = Get-SelbsttestGrund
+        if ($grund -and -not (Get-TeamsState).In) { Test-TeamsAutomatik $grund; $nextState = [DateTime]::MinValue }
+      }
     }
     # Befehl vom Tablet / Stream Deck
     $cmd = Get-Var 'r5_tcmd'
@@ -862,6 +935,7 @@ while ($true) {
         elseif ($cmd -eq 'neu') { [void](Join-Teams -Neu); $nextState = [DateTime]::MinValue }
         elseif ($cmd -eq 'link') { if ((Get-TeamsState).In) { $script:info.link = Get-MeetingLink; Write-TeamsInfo } }
         elseif ($cmd -eq 'social') { Open-Social }
+        elseif ($cmd -eq 'selbsttest') { Test-TeamsAutomatik 'von Hand (r5_tcmd = selbsttest)' -VonHand; $nextState = [DateTime]::MinValue }
         elseif ($cmd -eq 'admit') { Admit-All; $script:nextLobby = [DateTime]::MinValue }
         elseif ($cmd -match '^(mic|video)_(on|off)$') {
           # Zielzustand statt Umschalten (vom Tablet): nur druecken, wenn Teams anders steht -> verlorene oder
