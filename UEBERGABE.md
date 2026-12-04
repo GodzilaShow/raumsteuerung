@@ -335,9 +335,17 @@ Quellen als Word-Datei `docs/Recherche-Kabellos-Publikumkamera-2026-10-23.docx`,
 - **Sperrbildschirm:** teams-steuerung erkennt die Sperre (LogonUI in der eigenen Sitzung) → Tablet „Raum-PC ist
   gesperrt“, Bedienung gesperrt bis zur Anmeldung. Am Raum-PC 12:33/14:24/15:52 erkannt.
 - **Raumsteuerung.exe 1.8/1.9:** Status zeigt den Selbsttest; Job-Objekt erlaubt Ausbruch. OBS startet nicht mehr im
-  Job der exe (vorher endete OBS bei jedem Neustart der exe → Kamera weg, Absturz-Abfrage). **Am Raum-PC noch zu
-  prüfen:** Protokollzeile „OBS gestartet (…; über den Explorer, unabhängig …)“ und OBS-PID bleibt bei installieren.ps1.
+  Job der exe (vorher endete OBS bei jedem Neustart der exe → Kamera weg, Absturz-Abfrage). **Am 04.12. geprüft:**
+  OBS startet „über den Explorer, unabhängig von Raumsteuerung.exe“; nach erneutem installieren.ps1 blieb OBS-PID 13248.
 - **Tests:** `alle-tests.sh` mit eigenen Ports 8100/8180 (vorher hätten die Tests am Raum-PC das echte Companion
   geschaltet!), Python-Suche unter Windows, Edge als Browser für Playwright (`npm i -g playwright-core` fehlt noch).
 - **AP2-Material:** `docs/AP2/` TESTPROTOKOLL, KI-NUTZUNG, FACHGESPRAECH, ZEITLEISTE; `docs/screenshots/` (9 Zustände,
   `tools/screenshots.ps1`). SICHERHEIT.md: Risiko 10 (Meeting-Link in teams-info.json).
+
+## 04.12.2026 – Kameras, Tests
+- **Kamera-Recherche** `docs/Recherche-Kameras-2026-12-04.docx` (russisch): PTZ-Empfehlung **PTZOptics Move SE 20X** (Teltec
+  ~1 420 € brutto grau; PoE af ~12 W; Presenter-Lock-Tracking; VISCA over IP auf TCP 5678 = unsere Companion-Verbindung
+  kamera_r; NDI HX3 beim Händler bestätigen). Alternative OBSBOT Tail 2 NDI (nur 5× optisch). Publikum: Yealink UVC30 Room
+  ist **abgekündigt** (07.06.2025) → neue Empfehlung **AVer CAM130** (120°, ~255–435 €).
+- **Tests:** playwright-core 1.65.2 global installiert (nutzt Edge). Tablet-Tests an die heutige Oberfläche angepasst
+  (Neues Teams-Meeting = r5_tcmd neu, Pause-Kachel statt Pausenbild-Knopf, Texte „Ton an“, „Kamera einschalten“).

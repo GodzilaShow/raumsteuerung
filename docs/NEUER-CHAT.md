@@ -73,5 +73,6 @@ Geplant: `docs/NETZPLAN.md` (192.168.55.0/24, feste IPs, Zusatz-Switch TL-SG108E
 2. Netz nach `docs/NETZPLAN.md` umstellen (inkl. Kiosk-URL, Firewall-Regeln nur AV-Subnetz). Mobile Hotspot
    belegt sonst 192.168.137.1 → Hotspot auf anderes Netz legen.
 3. Restliche RM-TT (…8D:E5 + 2 neue) feste IPs .32–.34, im RM-CR registrieren; Headset-Empfänger AF OUT ~0 dB.
-4. Hardware: PTZ-Modell (PoE+, NDI, VISCA), kabellos zeigen (ClickShare/RoomCast/EZCast), ViewSonic-Befehle testen.
+4. Hardware: PTZ-Empfehlung PTZOptics Move SE 20X, Publikum AVer CAM130 (UVC30 Room abgekündigt) –
+   `docs/Recherche-Kameras-2026-12-04.docx`; kabellos zeigen (ClickShare/RoomCast/EZCast), ViewSonic-Befehle testen.
 5. Start-Mikro-Modus in Raumsteuerung.exe-Einstellungen (heute Skript-Parameter).
