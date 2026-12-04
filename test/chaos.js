@@ -104,7 +104,7 @@ const camStuck = log => {
   check(!(await p.isVisible('#conn')), 'kein Fehlerbanner mehr');
   check(await p.textContent('#volNum') === '70', 'Lautstärke folgt Companion (70 %, ist ' + await p.textContent('#volNum') + ')');
   check(await p.$eval('[data-scene=diskussion]', e => e.classList.contains('on')), 'Szene folgt OBS (Diskussion)');
-  check(await p.isVisible('#teamsBar') && (await p.textContent('#tMic')).includes('Mikro aus'), 'Teams-Leiste folgt Teams (im Meeting, Mikro aus)');
+  check(await p.isVisible('#teamsBar') && (await p.textContent('#tMic')).includes('Mikro einschalten'), 'Teams-Leiste folgt Teams (im Meeting, Mikro aus -> Knopf „Mikro einschalten“)');
   check((await p.textContent('#liveTxt')) === 'Live in Teams', 'Live-Kachel „Live in Teams“');
   await clear(); await p.click('[data-act=volUp]'); await p.waitForTimeout(1500); st = await state();
   check(st.vars.r5_vol_db === '-700' && st.log.includes('1/3/1 press'), 'Lauter wird noch gesendet (r5_vol_db ' + st.vars.r5_vol_db + ')');

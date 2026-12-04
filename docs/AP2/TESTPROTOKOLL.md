@@ -14,8 +14,8 @@ Belege:
 | Nr. | Test | Werkzeug | Datum | Ergebnis |
 |---|---|---|---|---|
 | A1 | Companion-Konfiguration passt zur Tablet-Seite (40 Tablet-Buttons vorhanden und belegt, Variablen, kein Passwort im Paket) | `test/check-companion-config.py` | 01.12.2026 | **55 bestanden, 0 fehlgeschlagen** |
-| A2 | Funktionstest der Tablet-Seite gegen nachgebautes Companion (Mock) | `test/functional.js` (Playwright) | – | nicht gelaufen: Playwright auf dem Raum-PC nicht installiert ([[FEHLT: nachholen]]) |
-| A3 | Chaos-Test: Störungen (Verbindungsabbruch, langsame Antworten) + Zufallsbedienung | `test/chaos.js` | – | wie A2 |
+| A2 | Funktionstest der Tablet-Seite gegen nachgebautes Companion (Mock): Start, Szenen, Lautstärke, Ton aus, Mikrofone, Displays, Kamera, Hilfe, Verbindungsabbruch, Teams-Zustände, Pause, Ausschalten, Auto-Aus | `test/functional.js` (Playwright, Edge) | 04.12.2026 | **93 bestanden, 0 fehlgeschlagen** (vorher Tests an die neue Oberfläche angepasst) |
+| A3 | Chaos-Test: Störungen (Verbindungsabbruch, hängendes Companion, langsame Antworten) + 500 zufällige Bedienschritte | `test/chaos.js` | 04.12.2026 | **19 bestanden, 0 fehlgeschlagen** |
 
 ## 2. Funktionstests am Raum-PC (echte Teams-App, echtes Companion)
 
@@ -31,6 +31,7 @@ Belege:
 | T6b | Tablet bei gesperrtem PC | Hinweis „Raum-PC ist gesperrt“, verschwindet nach Anmeldung | 01.12.2026 | OK im Test mit Mock; **am echten Tablet [[FEHLT: prüfen]]** | Commit b8b4bcf |
 | T7 | Selbsttest von Hand (r5_tcmd = selbsttest) | Ablauf T1–T5 automatisch, Ergebnis „OK“ | 01.12.2026 15:35 | **OK** nach 40 s | Log 15:35:41–15:36:21 |
 | T8 | Selbsttest bei Raum an (automatisch) | Test bricht ab, nichts bleibt offen | 01.12.2026 15:34 | **OK** (abgebrochen, Meeting verlassen) | Log 15:34:25 |
+| T9 | Raumsteuerung.exe neu starten (installieren.ps1) während OBS läuft | OBS läuft weiter (Kamera fällt nicht aus) | 04.12.2026 14:11 | **OK**: OBS-PID 13248 vor und nach dem Neustart gleich (vorher endete OBS jedes Mal) | raumsteuerung.log 14:11:50, Commit d120984 |
 
 ## 3. Auswertung des Protokolls 22.10.–01.12.2026
 
