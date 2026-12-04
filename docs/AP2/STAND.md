@@ -17,7 +17,7 @@ Stand: 01.12.2026.
 | 1 Einleitung | Gliederung + Stichpunkte | `UEBERGABE.md` (Ausgangslage) | genehmigter Antrag (Titel, Ziel, Abgrenzung) |
 | 2 Projektplanung | fehlt | `docs/AP2/ZEITLEISTE.md` (16 Arbeitstage, Planänderungen mit Datum) | Stunden-Soll aus dem Antrag |
 | 3 Analyse | fehlt | `docs/AP2/FACHGESPRAECH.md` Fragen 3, 20 | Ticketzahlen, Personalkostensatz, Angebote AN26-0893/0926 |
-| 4 Entwurf / Entscheidungen | Material | `docs/NETZPLAN.md`, `SICHERHEIT.md`, `TECHNIK.md` „Warum so gebaut“ | Nutzwertanalyse |
+| 4 Entwurf / Entscheidungen | Material | `docs/NETZPLAN.md`, `SICHERHEIT.md`, `TECHNIK.md` „Warum so gebaut“, `docs/AP2/NUTZWERTANALYSE-PTZ.md` (Vorlage mit Fakten) | Gewichte/Punkte der Nutzwertanalyse |
 | 5 Umsetzung | Material | `TECHNIK.md`, `docs/KONTEXT-Raum-PC.md` | Auswahl der wichtigsten Schritte |
 | 6 Qualitätssicherung | **Material fertig** | `docs/AP2/TESTPROTOKOLL.md` (T1–T8, Auswertung 22.10.–01.12.) | Hardware-Tests H1–H6 |
 | 7 Einführung / Übergabe | Material | `ANLEITUNG.txt`, Kurzanleitung (PDF), `docs/WARTUNG-UND-RISIKEN.md` | Einweisung durchführen |
