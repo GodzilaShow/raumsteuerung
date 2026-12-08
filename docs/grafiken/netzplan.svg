@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .t{font-size:20px;font-weight:700;fill:#0E2A3F}
+      .s{font-size:15px;fill:#44596B}
+      .k{font-size:13px;fill:#0E2A3F}
+      .kb{font-size:13px;font-weight:700;fill:#0E2A3F}
+      .ip{font-size:13px;fill:#0071BC;font-weight:600}
+      .w{font-size:12px;fill:#4E8A1E;font-weight:600}
+      .dev{fill:#F3F8FC;stroke:#0071BC;stroke-width:1.5}
+      .frei{fill:#FFFFFF;stroke:#B8C5D0;stroke-width:1.2;stroke-dasharray:4 3}
+      .kabel{stroke:#0E2A3F;stroke-width:2;fill:none}
+      .port{fill:#0E2A3F}
+      .portpoe{fill:#0071BC}
+    </style>
+  </defs>
+  <rect width="1800" height="1000" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1800" height="8" fill="#8DC63F"/>
+  <text x="40" y="58" font-size="30" font-weight="700" fill="#0071BC">AV-Netz Sitzungszimmer 5 – Netzplan</text>
+  <text x="40" y="88" class="s">Geplant laut docs/NETZPLAN.md (Stand 26.10.2026, noch nicht umgesetzt; im Test läuft alles in 192.168.137.0/24) · eigenes Netz 192.168.55.0/24, feste IPs, kein DHCP, kein Routing</text>
+
+  <!-- Landkreis-Netz und Raum-PC -->
+  <rect x="40" y="140" width="260" height="90" rx="8" fill="#FFFFFF" stroke="#44596B" stroke-width="1.5"/>
+  <text x="58" y="172" class="t">Landkreis-Netz</text>
+  <text x="58" y="196" class="s">Internet, Microsoft 365</text>
+  <text x="58" y="216" class="s">(Profil Domäne)</text>
+
+  <rect x="40" y="420" width="260" height="190" rx="8" fill="#FFFFFF" stroke="#0071BC" stroke-width="2"/>
+  <text x="58" y="452" class="t">Raum-PC</text>
+  <text x="58" y="480" class="kb">Karte 1: Landkreis</text>
+  <text x="58" y="500" class="k">DHCP vom Landkreis</text>
+  <text x="58" y="528" class="kb">Karte 2: AV-Netz</text>
+  <text x="58" y="548" class="ip">192.168.55.1/24</text>
+  <text x="58" y="568" class="k">ohne Gateway/DNS</text>
+  <text x="58" y="594" class="w">kein Routing, kein ICS</text>
+  <path d="M170,230 L170,418" class="kabel"/>
+  <text x="180" y="330" class="k">Karte 1</text>
+
+  <!-- Yamaha Switch -->
+  <rect x="400" y="440" width="780" height="120" rx="10" fill="#0E2A3F"/>
+  <text x="420" y="470" font-size="18" font-weight="700" fill="#FFFFFF">Yamaha SWR2311P-10G</text>
+  <text x="680" y="470" font-size="14" fill="#C9D8E4">PoE+ auf Port 1–8 · 240 W gesamt · .10 · Dante-Optimierung an, EEE aus</text>
+  <g id="ports">
+    <rect x="420" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="448" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">1</text>
+    <rect x="496" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="524" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">2</text>
+    <rect x="572" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="600" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">3</text>
+    <rect x="648" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="676" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">4</text>
+    <rect x="724" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="752" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">5</text>
+    <rect x="800" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="828" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">6</text>
+    <rect x="876" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="904" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">7</text>
+    <rect x="952" y="490" width="56" height="44" rx="4" class="portpoe"/><text x="980" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">8</text>
+    <rect x="1028" y="490" width="56" height="44" rx="4" fill="#5B6F80"/><text x="1056" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">9</text>
+    <rect x="1104" y="490" width="56" height="44" rx="4" fill="#5B6F80"/><text x="1132" y="518" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">10</text>
+  </g>
+
+  <!-- Geräte an Port 1–8 (oben) -->
+  <g>
+    <path d="M448,440 L448,410" class="kabel"/><path d="M524,440 L524,410" class="kabel"/><path d="M600,440 L600,410" class="kabel"/>
+    <path d="M676,440 L676,410" class="kabel"/><path d="M752,440 L752,410" class="kabel"/><path d="M828,440 L828,410" class="kabel"/>
+    <path d="M904,440 L904,410" class="kabel"/><path d="M980,440 L980,410" class="kabel"/>
+
+    <rect x="416" y="240" width="64" height="170" rx="6" class="dev"/>
+    <text x="448" y="266" class="kb" text-anchor="middle">RM-CR</text>
+    <text x="448" y="290" class="ip" text-anchor="middle">.20</text><text x="448" y="306" class="k" text-anchor="middle">Steuer.</text>
+    <text x="448" y="330" class="ip" text-anchor="middle">.21</text><text x="448" y="346" class="k" text-anchor="middle">Dante</text>
+    <text x="448" y="394" class="w" text-anchor="middle">≤ 15 W</text>
+
+    <rect x="492" y="240" width="64" height="170" rx="6" class="dev"/><text x="524" y="266" class="kb" text-anchor="middle">RM-TT</text><text x="524" y="284" class="k" text-anchor="middle">1</text><text x="524" y="310" class="ip" text-anchor="middle">.31</text><text x="524" y="394" class="w" text-anchor="middle">≤ 4,5 W</text>
+    <rect x="568" y="240" width="64" height="170" rx="6" class="dev"/><text x="600" y="266" class="kb" text-anchor="middle">RM-TT</text><text x="600" y="284" class="k" text-anchor="middle">2</text><text x="600" y="310" class="ip" text-anchor="middle">.32</text><text x="600" y="394" class="w" text-anchor="middle">≤ 4,5 W</text>
+    <rect x="644" y="240" width="64" height="170" rx="6" class="dev"/><text x="676" y="266" class="kb" text-anchor="middle">RM-TT</text><text x="676" y="284" class="k" text-anchor="middle">3</text><text x="676" y="310" class="ip" text-anchor="middle">.33</text><text x="676" y="394" class="w" text-anchor="middle">≤ 4,5 W</text>
+    <rect x="720" y="240" width="64" height="170" rx="6" class="dev"/><text x="752" y="266" class="kb" text-anchor="middle">RM-TT</text><text x="752" y="284" class="k" text-anchor="middle">4</text><text x="752" y="310" class="ip" text-anchor="middle">.34</text><text x="752" y="394" class="w" text-anchor="middle">≤ 4,5 W</text>
+    <rect x="796" y="240" width="64" height="170" rx="6" class="dev"/><text x="828" y="266" class="kb" text-anchor="middle">VXL</text><text x="828" y="284" class="k" text-anchor="middle">links</text><text x="828" y="310" class="ip" text-anchor="middle">.41</text><text x="828" y="394" class="w" text-anchor="middle">≤ 15 W</text>
+    <rect x="872" y="240" width="64" height="170" rx="6" class="dev"/><text x="904" y="266" class="kb" text-anchor="middle">VXL</text><text x="904" y="284" class="k" text-anchor="middle">rechts</text><text x="904" y="310" class="ip" text-anchor="middle">.42</text><text x="904" y="394" class="w" text-anchor="middle">≤ 15 W</text>
+    <rect x="948" y="240" width="64" height="170" rx="6" class="dev"/><text x="980" y="266" class="kb" text-anchor="middle">PTZ</text><text x="980" y="284" class="k" text-anchor="middle">Redner</text><text x="980" y="310" class="ip" text-anchor="middle">.51</text><text x="980" y="394" class="w" text-anchor="middle">≤ 25,5 W</text>
+
+    <text x="416" y="226" class="s">Dante-Geräte (Audio über LAN, Multicast + PTP)</text>
+    <text x="948" y="226" class="s">VISCA 5678, NDI</text>
+  </g>
+
+  <!-- Port 9 zum PC, Port 10 zum Zusatz-Switch -->
+  <path d="M1056,536 L1056,660 L330,660 L330,560 L302,560" class="kabel"/>
+  <text x="560" y="652" class="k">Port 9 → Raum-PC Karte 2</text>
+  <path d="M1132,536 L1132,620 L1300,620 L1300,562" class="kabel"/>
+  <text x="1150" y="612" class="k">Port 10 → Uplink</text>
+
+  <!-- TP-Link Zusatz-Switch -->
+  <rect x="1240" y="440" width="520" height="120" rx="10" fill="#44596B"/>
+  <text x="1260" y="470" font-size="18" font-weight="700" fill="#FFFFFF">TP-Link TL-SG108E</text>
+  <text x="1460" y="470" font-size="14" fill="#DDE6EE">kein PoE · .11</text>
+  <rect x="1260" y="490" width="50" height="44" rx="4" fill="#5B6F80"/><text x="1285" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">1</text>
+  <rect x="1322" y="490" width="50" height="44" rx="4" fill="#0E2A3F"/><text x="1347" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">2</text>
+  <rect x="1384" y="490" width="50" height="44" rx="4" fill="#0E2A3F"/><text x="1409" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">3</text>
+  <rect x="1446" y="490" width="50" height="44" rx="4" fill="#0E2A3F"/><text x="1471" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">4</text>
+  <rect x="1508" y="490" width="50" height="44" rx="4" fill="#0E2A3F"/><text x="1533" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">5</text>
+  <rect x="1570" y="490" width="50" height="44" rx="4" fill="#8A9BAA"/><text x="1595" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">6</text>
+  <rect x="1632" y="490" width="50" height="44" rx="4" fill="#8A9BAA"/><text x="1657" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">7</text>
+  <rect x="1694" y="490" width="50" height="44" rx="4" fill="#8A9BAA"/><text x="1719" y="518" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">8</text>
+
+  <path d="M1347,536 L1347,700" class="kabel"/><path d="M1409,536 L1409,700" class="kabel"/>
+  <path d="M1471,536 L1471,700" class="kabel"/><path d="M1533,536 L1533,700" class="kabel"/>
+  <rect x="1318" y="700" width="58" height="120" rx="6" class="dev"/><text x="1347" y="724" class="kb" text-anchor="middle">Display</text><text x="1347" y="742" class="k" text-anchor="middle">links</text><text x="1347" y="770" class="ip" text-anchor="middle">.61</text><text x="1347" y="800" class="k" text-anchor="middle" style="font-size:11px">TCP 5000</text>
+  <rect x="1380" y="700" width="58" height="120" rx="6" class="dev"/><text x="1409" y="724" class="kb" text-anchor="middle">Display</text><text x="1409" y="742" class="k" text-anchor="middle">rechts</text><text x="1409" y="770" class="ip" text-anchor="middle">.62</text><text x="1409" y="800" class="k" text-anchor="middle" style="font-size:11px">TCP 5000</text>
+  <rect x="1442" y="700" width="58" height="120" rx="6" class="dev"/><text x="1471" y="724" class="kb" text-anchor="middle">Matrix</text><text x="1471" y="742" class="k" text-anchor="middle">HDMI</text><text x="1471" y="770" class="ip" text-anchor="middle">.70</text><text x="1471" y="800" class="k" text-anchor="middle" style="font-size:11px">TCP 5000</text>
+  <rect x="1504" y="700" width="58" height="120" rx="6" class="dev"/><text x="1533" y="724" class="kb" text-anchor="middle">Tablet</text><text x="1533" y="742" class="k" text-anchor="middle">am Kabel</text><text x="1533" y="770" class="ip" text-anchor="middle">.100</text>
+  <text x="1570" y="560" class="k" dy="22">6–8 frei</text>
+
+  <!-- Hinweise -->
+  <rect x="40" y="720" width="1200" height="240" rx="10" fill="#F7FAFC" stroke="#C8D3DC"/>
+  <text x="60" y="752" class="t">Warum so</text>
+  <text x="60" y="782" class="s">• Companion-API, Tablet-Seite und RM-CR (RCP) haben keine Anmeldung → Schutz nur durch ein eigenes Netz ohne Übergang ins Verwaltungsnetz.</text>
+  <text x="60" y="808" class="s">• Kein WLAN-Zugangspunkt: ein weitergegebenes WLAN-Passwort würde den Raum öffnen. Das Tablet hängt am Kabel (USB-C-LAN-Adapter mit PD, Netzteil ≥ 25 W).</text>
+  <text x="60" y="834" class="s">• Dante braucht Multicast und PTP: IGMP Snooping an, Energiesparen (EEE / Green Ethernet) aus – sonst Tonaussetzer, Multicast-Flut auf den 100-Mbit-Ports der Displays.</text>
+  <text x="60" y="860" class="s">• PoE-Budget: nach Geräteklasse ≤ 181,6 W &lt; 192 W (240 W − 20 % Reserve), real ca. 60 W. Am Yamaha ist kein PoE-Port mehr frei.</text>
+  <text x="60" y="886" class="s">• Firewall am Raum-PC: Ports 8080 (Seite) und 8000 (Companion) nur aus 192.168.55.0/24 erlauben.</text>
+  <text x="60" y="912" class="s">• Kabellos-Empfänger (EZCast) mit eigenem Hotspot, Gäste kommen nie ins AV-Netz. EW-D-Headset analog (XLR → RM-CR), kein Netz.</text>
+  <text x="60" y="938" class="s">• Vor der Umsetzung mit der IT klären: Subnetz frei, Netzprofil Karte 2, WLAN-Richtlinie für den Kabellos-Hotspot.</text>
+</svg>

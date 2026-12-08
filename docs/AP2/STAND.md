@@ -22,7 +22,7 @@ Stand: 01.12.2026.
 | 6 Qualitätssicherung | **Material fertig** | `docs/AP2/TESTPROTOKOLL.md` (T1–T8, Auswertung 22.10.–01.12.) | Hardware-Tests H1–H6 |
 | 7 Einführung / Übergabe | Material | `ANLEITUNG.txt`, Kurzanleitung (PDF), `docs/WARTUNG-UND-RISIKEN.md` | Einweisung durchführen |
 | 8 Fazit | fehlt | `docs/AP2/TESTPROTOKOLL.md` Abschnitt 3, `docs/AP2/ZEITLEISTE.md` (Planänderungen) | Ist-Stunden |
-| Anhang | Material | Netzplan, Testprotokoll, KI-Tabelle, `docs/screenshots/` (9 aktuelle Tablet-Screenshots) | Auswahl |
+| Anhang | Material | Netzplan, Testprotokoll, KI-Tabelle, `docs/screenshots/` (9 Tablet-Screenshots), `docs/grafiken/` (Systemübersicht, Netzplan als SVG/PNG) | Auswahl |
 
 ## Vorbereitung Fachgespräch
 

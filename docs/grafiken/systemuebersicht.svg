@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E2A3F"/></marker>
+    <marker id="pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4E8A1E"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#0071BC;stroke-width:2;rx:8}
+      .geraet{fill:#F3F8FC;stroke:#0071BC;stroke-width:1.5}
+      .t{font-size:20px;font-weight:700;fill:#0E2A3F}
+      .s{font-size:15px;fill:#44596B}
+      .k{font-size:14px;fill:#0E2A3F}
+      .lk{font-size:14px;fill:#0071BC;font-weight:600}
+      .lg{font-size:14px;fill:#4E8A1E;font-weight:600}
+      .steu{stroke:#0E2A3F;stroke-width:2;fill:none;marker-end:url(#pf)}
+      .daten{stroke:#0E2A3F;stroke-width:1.6;fill:none;stroke-dasharray:6 5;marker-end:url(#pf)}
+      .video{stroke:#4E8A1E;stroke-width:2.6;fill:none;marker-end:url(#pg)}
+    </style>
+  </defs>
+  <rect width="1800" height="1000" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1800" height="8" fill="#8DC63F"/>
+  <text x="40" y="58" font-size="30" font-weight="700" fill="#0071BC">Raumsteuerung Sitzungszimmer 5 – Systemübersicht</text>
+  <text x="40" y="88" class="s">Stand 08.12.2026 · Steuerung über das Tablet, Companion als Zentrale, Teams über Windows UI Automation</text>
+
+  <!-- Tablet -->
+  <rect x="40" y="230" width="230" height="160" class="box"/>
+  <text x="60" y="265" class="t">Tablet</text>
+  <text x="60" y="292" class="s">Galaxy Tab A9+</text>
+  <text x="60" y="314" class="s">Kiosk-App, Browser</text>
+  <text x="60" y="336" class="s">am Kabel, WLAN aus</text>
+  <text x="60" y="370" class="k">raumsteuerung.html</text>
+
+  <!-- Raum-PC -->
+  <rect x="320" y="110" width="850" height="850" fill="#F7FAFC" stroke="#0E2A3F" stroke-width="2" rx="12"/>
+  <text x="340" y="140" font-size="18" font-weight="700" fill="#0E2A3F">Raum-PC (Windows 11, Raumkonto mit automatischer Anmeldung)</text>
+
+  <rect x="350" y="160" width="790" height="58" class="box" style="fill:#EAF3FA"/>
+  <text x="370" y="195" class="t">Raumsteuerung.exe</text>
+  <text x="590" y="195" class="s">startet und überwacht Webserver + Teams-Steuerung · Status</text>
+
+  <rect x="800" y="245" width="340" height="150" class="box"/>
+  <text x="820" y="280" class="t">Bitfocus Companion</text>
+  <text x="820" y="306" class="s">Zentrale: Tasten, Variablen r5_*</text>
+  <text x="820" y="328" class="s">HTTP-API Port 8000</text>
+  <text x="820" y="350" class="s">Konfiguration als Code</text>
+  <text x="820" y="372" class="s">(tools/companion_config.py)</text>
+
+  <rect x="350" y="330" width="310" height="100" class="box"/>
+  <text x="370" y="365" class="t">Webserver server.ps1</text>
+  <text x="370" y="391" class="s">Port 8080: Tablet-Seite,</text>
+  <text x="370" y="413" class="s">teams-info.json, Kiosk-App</text>
+
+  <rect x="350" y="530" width="310" height="130" class="box"/>
+  <text x="370" y="565" class="t">teams-steuerung.ps1</text>
+  <text x="370" y="591" class="s">bedient Teams wie ein Mensch</text>
+  <text x="370" y="613" class="s">OBS-Wächter, Sperre erkennen,</text>
+  <text x="370" y="635" class="s">Selbsttest nach Teams-Updates</text>
+
+  <rect x="350" y="770" width="310" height="140" class="box"/>
+  <text x="370" y="805" class="t">Microsoft Teams</text>
+  <text x="370" y="831" class="s">neues Meeting / Einladung</text>
+  <text x="370" y="853" class="s">Kamera = OBS Virtuelle Kamera</text>
+  <text x="370" y="875" class="s">Ton = Yamaha RM-CR per USB</text>
+  <text x="370" y="897" class="s">Präsentation = Bildschirm teilen</text>
+
+  <rect x="800" y="560" width="340" height="140" class="box"/>
+  <text x="820" y="595" class="t">OBS Studio</text>
+  <text x="820" y="621" class="s">Szenen: Nur Redner, Diskussion,</text>
+  <text x="820" y="643" class="s">Pause · WebSocket Port 4455</text>
+  <text x="820" y="665" class="s">Virtuelle Kamera → Teams</text>
+  <text x="820" y="687" class="s">läuft unabhängig von der exe</text>
+
+  <!-- Geräte / AV-Netz -->
+  <rect x="1200" y="110" width="575" height="620" fill="#FBFDF7" stroke="#8DC63F" stroke-width="2" rx="12" stroke-dasharray="8 5"/>
+  <text x="1220" y="140" font-size="18" font-weight="700" fill="#4E8A1E">AV-Netz (Karte 2) · geplant 192.168.55.0/24</text>
+
+  <rect x="1240" y="160" width="280" height="100" rx="8" class="geraet"/>
+  <text x="1258" y="192" class="t">Yamaha RM-CR</text>
+  <text x="1258" y="216" class="s">Audioprozessor: Mikrofone,</text>
+  <text x="1258" y="238" class="s">Lautstärke · RCP TCP 49280</text>
+  <rect x="1555" y="160" width="195" height="46" rx="6" class="geraet"/>
+  <text x="1568" y="189" class="k">4× RM-TT Tischmikrofon</text>
+  <rect x="1555" y="214" width="195" height="46" rx="6" class="geraet"/>
+  <text x="1568" y="243" class="k">2× VXL Lautsprecher</text>
+  <path d="M1520,190 L1553,183" class="video"/>
+  <path d="M1520,232 L1553,237" class="video"/>
+  <text x="1522" y="278" class="lg">Dante (Audio über LAN)</text>
+
+  <rect x="1240" y="300" width="280" height="70" rx="8" class="geraet"/>
+  <text x="1258" y="330" class="t">2× Display ViewSonic</text>
+  <text x="1258" y="354" class="s">an/aus, Eingang · TCP 5000</text>
+
+  <rect x="1240" y="390" width="280" height="80" rx="8" class="geraet"/>
+  <text x="1258" y="420" class="t">HDMI-Matrix TESmart</text>
+  <text x="1258" y="444" class="s">Raum-PC / Laptop / Kabellos</text>
+  <text x="1258" y="463" class="s">TCP 5000 (nur auf die Displays)</text>
+
+  <rect x="1240" y="495" width="280" height="95" rx="8" class="geraet"/>
+  <text x="1258" y="525" class="t">Redner-Kamera (PTZ)</text>
+  <text x="1258" y="549" class="s">Steuerung VISCA TCP 5678</text>
+  <text x="1258" y="571" class="s">Video NDI|HX über LAN</text>
+
+  <rect x="1240" y="615" width="280" height="85" rx="8" class="geraet"/>
+  <text x="1258" y="645" class="t">Publikum-Kamera</text>
+  <text x="1258" y="669" class="s">fest, ganzer Saal (120°)</text>
+  <text x="1258" y="689" class="s">USB direkt am Raum-PC</text>
+
+  <rect x="1240" y="790" width="280" height="95" rx="8" fill="#FFFFFF" stroke="#44596B" stroke-width="1.5"/>
+  <text x="1258" y="822" class="t">Microsoft 365</text>
+  <text x="1258" y="846" class="s">Teams-Dienst, Raumkonto</text>
+  <text x="1258" y="868" class="s">Internet über Karte 1</text>
+
+  <!-- Verbindungen -->
+  <path d="M270,268 L798,268" class="steu"/>
+  <text x="300" y="258" class="lk">HTTP 8000 · Tasten drücken, Variablen r5_* lesen</text>
+  <path d="M270,360 L348,372" class="steu"/>
+  <text x="44" y="420" class="lk">HTTP 8080: Seite laden,</text>
+  <text x="44" y="440" class="lk">teams-info.json (Link,</text>
+  <text x="44" y="460" class="lk">Wartende, PC gesperrt)</text>
+
+  <path d="M830,397 L640,528" class="steu"/>
+  <text x="762" y="462" class="lk">r5_tcmd (Befehl) ↓</text>
+  <text x="762" y="482" class="lk">r5_t_* (Zustand) ↑</text>
+
+  <path d="M505,662 L505,768" class="steu"/>
+  <text x="515" y="720" class="lk">UI Automation</text>
+  <path d="M505,528 L505,432" class="daten"/>
+  <text x="515" y="485" class="lk">schreibt teams-info.json</text>
+
+  <path d="M970,397 L970,558" class="steu"/>
+  <text x="980" y="520" class="lk">WebSocket 4455 · Szenen</text>
+
+  <path d="M800,660 L662,820" class="video"/>
+  <text x="745" y="765" class="lg">Virtuelle Kamera</text>
+
+  <path d="M1140,268 L1238,205" class="steu"/>
+  <path d="M1140,300 L1238,335" class="steu"/>
+  <path d="M1140,330 L1238,428" class="steu"/>
+  <path d="M1140,360 L1238,540" class="steu"/>
+
+  <path d="M1238,565 L1142,615" class="video"/>
+  <path d="M1238,660 L1142,660" class="video"/>
+
+  <path d="M662,860 L1238,838" class="steu"/>
+  <text x="760" y="835" class="lk">HTTPS über Karte 1 (Landkreis-Netz)</text>
+
+  <!-- Legende -->
+  <g transform="translate(1200,915)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#0E2A3F" stroke-width="2"/><text x="50" y="5" class="k">Steuerung</text>
+    <line x1="150" y1="0" x2="190" y2="0" stroke="#4E8A1E" stroke-width="2.6"/><text x="200" y="5" class="k">Bild / Ton</text>
+    <line x1="300" y1="0" x2="340" y2="0" stroke="#0E2A3F" stroke-width="1.6" stroke-dasharray="6 5"/><text x="350" y="5" class="k">Datei</text>
+  </g>
+  <text x="1200" y="955" class="s">Keine Cloud-Anbindung der Steuerung, keine Teams-API.</text>
+</svg>
