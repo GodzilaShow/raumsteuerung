@@ -343,7 +343,10 @@ Quellen als Word-Datei `docs/Recherche-Kabellos-Publikumkamera-2026-10-23.docx`,
   `tools/screenshots.ps1`). SICHERHEIT.md: Risiko 10 (Meeting-Link in teams-info.json).
 
 ## 04.12.2026 – Kameras, Tests
-- **Kamera-Recherche** `docs/Recherche-Kameras-2026-12-04.docx` (russisch): PTZ-Empfehlung **PTZOptics Move SE 20X** (Teltec
+- **08.12.: Budget PTZ höchstens 550 €, Publikum-Kamera entfällt.** Neue Empfehlung `docs/Recherche-PTZ-Kamera-2026-12-08.docx`:
+  **TONGVEO 20× NDI** (~459 €, Amazon.de/.nl; VISCA-Port beim Verkäufer bestätigen) oder **FoMaKo FMK20UH NDI** (~300–370 €,
+  laut Handbuch „IP Visca port 5678“ = Companion kamera_r; DE-Bezug unklar); billigste: TONGVEO 4K ohne NDI 309 € + USB-3-Kabel.
+- (überholt) **Kamera-Recherche** `docs/Recherche-Kameras-2026-12-04.docx` (russisch): PTZ-Empfehlung **PTZOptics Move SE 20X** (Teltec
   ~1 420 € brutto grau; PoE af ~12 W; Presenter-Lock-Tracking; VISCA over IP auf TCP 5678 = unsere Companion-Verbindung
   kamera_r; NDI HX3 beim Händler bestätigen). Alternative OBSBOT Tail 2 NDI (nur 5× optisch). Publikum: Yealink UVC30 Room
   ist **abgekündigt** (07.06.2025) → neue Empfehlung **AVer CAM130** (120°, ~255–435 €).

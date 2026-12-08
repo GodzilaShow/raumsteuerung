@@ -1,7 +1,9 @@
 # Nutzwertanalyse Redner-Kamera (PTZ) – Vorlage für Kapitel 4
 
-Stand: 04.12.2026. **Vorlage, keine fertige Entscheidung.** Die Fakten stammen aus
-`docs/Recherche-Kameras-2026-12-04.docx` (Quellen dort). **Gewichte und Punkte legt Arsenij fest** und begründet sie in
+Stand: 04.12.2026, **Budget-Vorgabe ab 08.12.2026: höchstens 550 €** (Auftraggeber). Damit fallen Move SE, Tail 2 und
+Lumens beim Muss-Kriterium Budget heraus; neue Kandidaten unter 550 €: TONGVEO 20× NDI (~459 €), FoMaKo FMK20UH NDI
+(~300–370 €), TONGVEO 4K ohne NDI (309 € + USB-Kabel) – Fakten in `docs/Recherche-PTZ-Kamera-2026-12-08.docx`.
+**Vorlage, keine fertige Entscheidung.** Ältere Fakten aus `docs/Recherche-Kameras-2026-12-04.docx` (Quellen dort). **Gewichte und Punkte legt Arsenij fest** und begründet sie in
 eigenen Worten – im Fachgespräch wird genau danach gefragt („Warum ist Ihnen X so wichtig?“).
 
 ## Vorgehen (Standard-Nutzwertanalyse)
@@ -20,7 +22,7 @@ eigenen Worten – im Fachgespräch wird genau danach gefragt („Warum ist Ihne
 | Video über LAN mit wenig Verzögerung (NDI\|HX) | Lippensynchron zum Ton | ja (HX3 beim Händler bestätigen) | ja (NDI-Edition) | ja | ja | ja |
 | Steuerung per VISCA over IP | Companion `kamera_r` | ja (Port 5678 bestätigen) | ja | ja | ja | ja |
 | in Deutschland mit Rechnung bestellbar | Beschaffung Landkreis | ja (Teltec) | ja | **unklar** | **unklar** | ja (Distributor) |
-| Budget [[FEHLT: Obergrenze aus Antrag/Angebot]] | | | | | | |
+| Budget ≤ 550 € (Vorgabe 08.12.2026) | Auftraggeber | **nein** | **nein** | ja | **nein** | **nein** |
 
 ## Bewertungskriterien – Vorschlag
 
