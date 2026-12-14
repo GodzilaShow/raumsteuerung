@@ -104,10 +104,14 @@ function Verknuepfung($name, $ziel, $argumente, $symbol) {
   $l = $sh.CreateShortcut((Join-Path $desktop $name)); $l.TargetPath = $ziel
   if ($argumente) { $l.Arguments = $argumente }; if ($symbol) { $l.IconLocation = $symbol }; $l.Save()
 }
-Verknuepfung 'Microsoft Teams.lnk' 'explorer.exe' 'shell:AppsFolder\MSTeams_8wekyb3d8bbwe!MSTeams' $null
+# Teams-Symbol aus dem installierten Paket (ohne Angabe zeigt die Verknuepfung das Explorer-Ordnersymbol).
+# Der Paketpfad enthaelt die Version: nach einem Teams-Update Skript erneut ausfuehren, sonst Standardsymbol.
+$teams = Get-AppxPackage -Name MSTeams -ErrorAction SilentlyContinue | Select-Object -First 1
+$teamsSymbol = if ($teams -and (Test-Path (Join-Path $teams.InstallLocation 'ms-teams.exe'))) { (Join-Path $teams.InstallLocation 'ms-teams.exe') + ',0' } else { $null }
+Verknuepfung 'Microsoft Teams.lnk' 'explorer.exe' 'shell:AppsFolder\MSTeams_8wekyb3d8bbwe!MSTeams' $teamsSymbol
 $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($edge) { Verknuepfung 'Meeting-Link (Just Social).lnk' $edge '--inprivate https://kreisverwaltung.emsland.social' "$edge,0" }
-Verknuepfung 'USB-Stick und Dateien.lnk' 'explorer.exe' 'shell:MyComputerFolder' 'imageres.dll,109'
+Verknuepfung 'USB-Stick und Dateien.lnk' 'explorer.exe' 'shell:MyComputerFolder' 'imageres.dll,-35'   # Wechseldatentraeger (Ressourcen-ID, stabil; Index 109 ist je nach Build ein Zahnrad)
 $m = Get-Content $merk -Raw | ConvertFrom-Json; $m.verknuepfungen = $eigene; $m | ConvertTo-Json -Depth 4 | Set-Content $merk -Encoding UTF8
 
 # 4) Taskleiste, Benachrichtigungen, Papierkorb
