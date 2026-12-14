@@ -2,11 +2,12 @@
 # Als der Benutzer ausfuehren, der eingerichtet werden soll (kein Administrator noetig):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File C:\Raum5\tools\desktop-einrichten.ps1
 # Rueckgaengig:  ... -File C:\Raum5\tools\desktop-einrichten.ps1 -Zurueck
+# Bricht ab, wenn ein anderer Benutzer an der Konsole angemeldet ist; -Trotzdem richtet dann den ausfuehrenden Benutzer ein.
 #
 # Macht: Hintergrundbild "Bitte ueber das Tablet bedienen", aufgeraeumter Desktop (alte Symbole kommen in einen
 # Sicherungsordner, nichts wird geloescht), wenige klare Verknuepfungen, Taskleiste ohne Suche/Widgets/Chat/Copilot,
 # keine Windows-Benachrichtigungen (wuerden beim Bildschirm-Teilen fuer alle sichtbar), Papierkorb ausgeblendet.
-param([switch]$Zurueck)
+param([switch]$Zurueck, [switch]$Trotzdem)
 $ErrorActionPreference = 'Stop'
 $ordner = 'C:\Raumsteuerung'
 $sicherung = Join-Path $env:LOCALAPPDATA 'Raumsteuerung-Desktop-Sicherung'
@@ -31,15 +32,30 @@ $werte = @(
 
 function Wert-Lesen($p, $n) { try { (Get-ItemProperty -Path $p -Name $n -ErrorAction Stop).$n } catch { $null } }
 function Hintergrund($bild) { [void][Hg]::SystemParametersInfo(0x14, 0, $bild, 3) }   # SPI_SETDESKWALLPAPER, speichern + melden
-function Explorer-Neu { Get-Process explorer -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2; if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe } }
+# Nur den Explorer des ausfuehrenden Benutzers neu starten. Nach Besitzer filtern, nicht nach Sitzung:
+# ein als Admin gestartetes Programm kann in der Konsolensitzung des Raumkontos laufen.
+function Eigene-Explorer {
+  $ich = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+  Get-CimInstance Win32_Process -Filter "Name='explorer.exe'" | Where-Object {
+    $o = Invoke-CimMethod -InputObject $_ -MethodName GetOwner; "$($o.Domain)\$($o.User)" -eq $ich }
+}
+function Explorer-Neu {
+  $eigene = @(Eigene-Explorer)
+  if (-not $eigene) { Write-Host 'Kein eigener Explorer - Taskleiste wird bei der naechsten Anmeldung aktualisiert.'; return }
+  $eigene | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; Start-Sleep 2
+  if (-not @(Eigene-Explorer)) { Start-Process explorer.exe }
+}
 
 if ($Zurueck) {
   if (-not (Test-Path $merk)) { Write-Host 'Keine Sicherung gefunden - nichts zurueckzusetzen.' -ForegroundColor Yellow; exit 1 }
   $alt = Get-Content $merk -Raw | ConvertFrom-Json
   foreach ($w in $werte) {
     $v = $alt.werte."$($w[0])|$($w[1])"
-    if ($null -eq $v) { Remove-ItemProperty -Path $w[0] -Name $w[1] -ErrorAction SilentlyContinue }
-    else { Set-ItemProperty -Path $w[0] -Name $w[1] -Value $v -Type DWord }
+    if ((Wert-Lesen $w[0] $w[1]) -eq $v) { continue }   # unveraendert (TaskbarDa ist durch UCPD schreibgeschuetzt)
+    try {
+      if ($null -eq $v) { Remove-ItemProperty -Path $w[0] -Name $w[1] -ErrorAction Stop }
+      else { Set-ItemProperty -Path $w[0] -Name $w[1] -Value $v -Type DWord }
+    } catch { Write-Host "nicht zurueckgesetzt: $($w[1]) ($($_.Exception.Message))" -ForegroundColor Yellow }
   }
   # eigene Verknuepfungen weg, alte Desktop-Dateien zurueck
   foreach ($n in $alt.verknuepfungen) { Remove-Item (Join-Path $desktop $n) -ErrorAction SilentlyContinue }
@@ -53,6 +69,15 @@ if ($Zurueck) {
 }
 
 # ---------- Einrichten ----------
+# Schutz: das Skript richtet nur den Benutzer ein, der es ausfuehrt. Ist ein anderer an der Konsole angemeldet
+# (z. B. Skript als Admin gestartet, Raumkonto Sitzungszimmer5 angemeldet), abbrechen statt das falsche Profil zu aendern.
+$ich = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+$konsole = (Get-CimInstance Win32_ComputerSystem).UserName
+if ($konsole -and $konsole -ne $ich -and -not $Trotzdem) {
+  Write-Host "Abbruch: ausgefuehrt als $ich, an der Konsole angemeldet ist $konsole." -ForegroundColor Red
+  Write-Host "Skript als $konsole ausfuehren (oder mit -Trotzdem fuer $ich)." -ForegroundColor Red
+  exit 2
+}
 New-Item -ItemType Directory -Force -Path (Join-Path $sicherung 'Desktop') | Out-Null
 if (-not (Test-Path $merk)) {
   # Vorher-Zustand nur beim ersten Mal merken (ein zweiter Lauf soll den Originalzustand nicht ueberschreiben)
@@ -88,6 +113,8 @@ $m = Get-Content $merk -Raw | ConvertFrom-Json; $m.verknuepfungen = $eigene; $m 
 # 4) Taskleiste, Benachrichtigungen, Papierkorb
 foreach ($w in $werte) {
   if (-not (Test-Path $w[0])) { New-Item -Path $w[0] -Force | Out-Null }
+  # Schon richtig? Dann nicht schreiben (TaskbarDa ist durch den Windows-Treiber UCPD gegen Schreiben geschuetzt)
+  if ((Wert-Lesen $w[0] $w[1]) -eq $w[2]) { continue }
   try { Set-ItemProperty -Path $w[0] -Name $w[1] -Value $w[2] -Type DWord } catch { Write-Host "nicht gesetzt: $($w[1]) ($($_.Exception.Message))" -ForegroundColor Yellow }
 }
 Explorer-Neu
