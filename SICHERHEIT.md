@@ -65,6 +65,16 @@ Was es **nicht kann**: zuhören/zusehen, Chats lesen, andere Teilnehmer steuern,
 | 8 | Dante/RM-Netz (RM-CR ↔ RM-TT) erzeugt Multicast- und PTP-Verkehr | Eigenes VLAN/Switch; bei Managed Switch IGMP-Snooping an, Energy Efficient Ethernet (EEE) aus | offen (Hardware) |
 | 9 | Teams-Updates können Button-Kennungen ändern → Tablet-Leiste wirkungslos (kein Sicherheitsrisiko) | Automatischer Selbsttest nach jedem Teams-Update, Diagnose-Datei, Hinweis auf dem Tablet – `docs/WARTUNG-UND-RISIKEN.md` | erledigt (01.12.2026) |
 | 10 | `teams-info.json` (Port 8080, ohne Anmeldung) enthält den Link des laufenden Meetings → wer im selben Netz ist, kann ihn lesen | Wie Risiko 2: eigenes AV-Netz. Die Datei wird beim Meeting-Ende geleert. Ob Externe im Wartebereich landen, regelt die Teams-Richtlinie des Landkreises (mit IT klären) | offen (Hardware) |
+| 11 | Raumkonto hatte **Vollzugriff auf `C:\Users\Admin`** → jeder am Raum-PC konnte Dateien des Admins lesen und Skripte/Autostart des Admins verändern (Weg zu Administratorrechten) | Berechtigung entfernt (`icacls … /remove:g Sitzungszimmer5 /T`), Profil hat wieder Standardrechte (SYSTEM, Administratoren, Admin). Sicherung der alten Rechte: `C:\Users\Admin\acl-sicherung-vor-sz5-entfernen.txt` | erledigt (14.12.2026) |
+| 12 | Claude-Desktop-App und Browser-Anmeldungen (claude.ai, persönliche Konten) liefen im **Raumkonto**; Claude Code führte Befehle mit Admin-Rechten aus → Raumnutzer hätten darüber Zugriff auf persönliche Daten und Admin-Rechte | Im Raumkonto von Claude und allen persönlichen Konten abmelden, App entfernen. Wartung nur noch im Admin-Konto | offen (von Hand) |
+| 13 | Konto **Admin** ohne Pflicht-Passwort (`PasswordRequired = False`) → bei leerem Passwort kann jeder die UAC-Abfrage bestätigen | Starkes Passwort für Admin setzen | prüfen |
+| 14 | Windows-Benachrichtigungen beim Bildschirm-Teilen für alle sichtbar | Im Raumkonto abgeschaltet (`desktop-einrichten.ps1`) | erledigt (14.12.2026) |
+| 15 | Festplatte nicht verschlüsselt (BitLocker aus) → bei Diebstahl des PCs Daten lesbar | Bewusst nicht umgesetzt: auf dem Raum-PC sollen keine schützenswerten Daten liegen; Dokumente aus dem Admin-Profil werden entfernt | akzeptiert (14.12.2026) |
+
+Stand am Raum-PC 14.12.2026 (geprüft): Raumkonto ist Standardbenutzer, UAC an (sicherer Desktop), Defender an und
+aktuell, Remotedesktop aus, Gast und eingebauter Administrator deaktiviert, Windows-Updates aktuell. Firewall-Regeln
+8080/8000: Profil „Alle“, nur von 192.168.137.0/24 (Risiko 3 teilweise – Zielnetz laut Netzplan 192.168.55.0/24).
+WLAN-Profil „Öffentlich“. Automatische Anmeldung des Raumkontos war **nicht** aktiv (`AutoAdminLogon = 0`).
 
 ## Daten und Protokolle
 
@@ -80,5 +90,8 @@ Was es **nicht kann**: zuhören/zusehen, Chats lesen, andere Teilnehmer steuern,
 - [ ] Firewall-Regeln 8080/8000 auf das AV-Subnetz eingeschränkt
 - [ ] OBS-WebSocket-Passwort gesetzt (nur localhost)
 - [ ] Raumkonto: minimale Rechte, automatische Anmeldung, Teams-Autostart
+- [x] Raumkonto ohne Zugriff auf das Admin-Profil (14.12.2026)
+- [ ] Im Raumkonto keine persönlichen Anmeldungen (Claude, Browser), Claude-App entfernt
+- [ ] Admin-Konto mit starkem Passwort
 - [ ] `pruefen.cmd`: alles grün
 - [ ] Test-Checkliste ANLEITUNG Abschnitt 6 und 9

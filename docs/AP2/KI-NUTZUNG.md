@@ -15,7 +15,7 @@ Angaben zur KI-Nutzung als Täuschungsversuch (`docs/AP2/VORGABEN.md`). Lieber z
 
 | Werkzeug | Anbieter | Wofür | Zeitraum |
 |---|---|---|---|
-| Claude Code (Desktop-App, Modelle Claude Opus) | Anthropic | Programmieren, Fehlersuche am Raum-PC, Tests, technische Doku im Repo | 12.10.–01.12.2026 |
+| Claude Code (Desktop-App, Modelle Claude Opus) | Anthropic | Programmieren, Fehlersuche am Raum-PC, Tests, technische Doku im Repo | 12.10.–14.12.2026 |
 | Claude (claude.ai, Projekt „sintzuf: сборка ПК и камеры“) | Anthropic | Kurzanleitung (PDF) gestalten, Recherche Hardware | [[FEHLT: Zeitraum]] |
 | [[FEHLT: weitere? z. B. Übersetzer, Rechtschreibprüfung]] | | | |
 
@@ -28,6 +28,7 @@ Angaben zur KI-Nutzung als Täuschungsversuch (`docs/AP2/VORGABEN.md`). Lieber z
 | Programm im Infobereich | `tools/RaumsteuerungTray/*.cs` | Code von der KI | Raumsteuerung.exe 1.0–1.7 (22.–23.10.) |
 | Companion-Konfiguration | `tools/companion_config.py`, `*-companion.py` | Generator von der KI; Geräte-Werte (IPs, Kanäle) von Arsenij | 12.10., 23.10. |
 | Installation | `installieren.ps1`, `tools/Raum5_einrichten.ps1` | Code von der KI | 22.10., 30.11. |
+| Desktop des Raumkontos | `tools/desktop-einrichten.ps1` | Code von der KI; am 14.12. hat die KI das Skript am Raum-PC ausgeführt, geprüft (Bildschirmfotos, Registry), Fehler behoben und eine Sicherheitsprüfung gemacht. Entscheidungen (Symbole gelöscht lassen, kein BitLocker, Rechte entfernen) von Arsenij | 7e94edc, af1ec29 (14.12.) |
 | Tests | `test/*` | von der KI | 12.10., 20.10., 01.12. |
 | Technische Doku | `UEBERGABE.md`, `ANLEITUNG.txt`, `TECHNIK.md`, `SICHERHEIT.md`, `docs/*.md` | Text überwiegend von der KI, Inhalte/Entscheidungen aus der Arbeit mit Arsenij | laufend |
 | Nutzertest-Simulation | Hilfe- und Starttexte | KI hat einen Nutzertest „55-jähriger Mitarbeiter“ durchgespielt, Arsenij hat entschieden, was geändert wird | 30.11. |

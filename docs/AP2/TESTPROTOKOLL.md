@@ -33,6 +33,28 @@ Belege:
 | T8 | Selbsttest bei Raum an (automatisch) | Test bricht ab, nichts bleibt offen | 01.12.2026 15:34 | **OK** (abgebrochen, Meeting verlassen) | Log 15:34:25 |
 | T9 | Raumsteuerung.exe neu starten (installieren.ps1) während OBS läuft | OBS läuft weiter (Kamera fällt nicht aus) | 04.12.2026 14:11 | **OK**: OBS-PID 13248 vor und nach dem Neustart gleich (vorher endete OBS jedes Mal) | raumsteuerung.log 14:11:50, Commit d120984 |
 
+### Desktop des Raumkontos (`tools/desktop-einrichten.ps1`), 14.12.2026
+
+Ablauf: `git pull`, `installieren.ps1 -OhneWarten` (Hintergrundbild fehlte in `C:\Raumsteuerung`), dann
+`desktop-einrichten.ps1` als Sitzungszimmer5. Prüfung per Bildschirmfoto (lokal unter `backup\screens\`, nicht im Repo)
+und Registry des Raumkontos.
+
+| Nr. | Testfall | Erwartung | Ergebnis | Beleg |
+|---|---|---|---|---|
+| D1 | Skript als Admin gestartet, Raumkonto an der Konsole angemeldet | nur das Raumkonto wird eingerichtet | **Fehler**: Skript richtete das Admin-Profil ein (Registry HKCU, Desktop-Dateien in Sicherung verschoben) und beendete per `Stop-Process` auch den Explorer des Raumkontos. Admin-Profil mit `-Zurueck` wiederhergestellt | Commit 7e94edc |
+| D1b | wie D1 nach Korrektur | Abbruch mit Hinweis, nichts geändert | **OK**: Exit 2, Explorer des Raumkontos unverändert | Commit 7e94edc |
+| D2 | `-Zurueck` | alter Zustand wieder da | **Fehler**: Abbruch bei `TaskbarDa` (Windows-Treiber UCPD sperrt den Wert); nach Korrektur **OK** (11 Dateien zurück, Hintergrund, Suche) | Commit 7e94edc |
+| D3 | Hintergrund | Bild „Sitzungszimmer 5“ | **OK**. Text auf dem Bild: „Displays, Kameras, Ton und Teams werden am Tablet bedient.“ | |
+| D4 | Verknüpfungen | nur Teams, Meeting-Link (Just Social), USB-Stick und Dateien | **OK**; Symbole korrigiert (Teams zeigte Ordnersymbol, USB-Stick ein Zahnrad) | Commit af1ec29 |
+| D5 | Verknüpfung „USB-Stick und Dateien“ öffnen/schließen | „Dieser PC“ | **OK** | |
+| D6 | Verknüpfung „Meeting-Link (Just Social)“ | Edge InPrivate, Anmeldeseite Just Social | **OK** | |
+| D7 | Verknüpfung „Microsoft Teams“ | Teams öffnet, Raumkonto angemeldet | **Fehler**: Teams öffnet, zeigt aber „Anmelden“ – Raumkonto in Teams nicht angemeldet (passt zum fehlgeschlagenen Teams-Selbsttest) | von Hand anmelden |
+| D8 | Taskleiste ohne Suche, Aktive Anwendungen, Chat, Copilot | ausgeblendet | **OK** | |
+| D9 | Taskleiste ohne Widgets | ausgeblendet | **Fehler**: `TaskbarDa` per Skript nicht setzbar (UCPD) → von Hand: Einstellungen → Personalisierung → Taskleiste | |
+| D10 | Papierkorb ausgeblendet | nicht sichtbar | **Fehler**: Registry-Wert gesetzt, Symbol bleibt sichtbar → von Hand: Designs → Desktopsymboleinstellungen | |
+| D11 | Windows-Benachrichtigungen aus | `ToastEnabled = 0` | **OK** | |
+| D12 | Fremde Symbole aus `C:\Users\Public\Desktop` | keine | Companion, Edge, OBS, RM Device Finder wurden am 14.12. vom Admin-Konto gelöscht (Entscheidung: bleiben gelöscht); Google Chrome bleibt | |
+
 ## 3. Auswertung des Protokolls 22.10.–01.12.2026
 
 Gezählt aus `teams-steuerung.log` (53 Starts der Teams-Steuerung im Zeitraum):
