@@ -27,7 +27,7 @@ Alles andere hängt an Companion.
 | `installieren.ps1` / `deinstallieren.ps1` | PowerShell | Kopiert nach C:\Raumsteuerung, Autostart von Raumsteuerung.exe (startet Webserver und Teams-Steuerung), Firewall. |
 | `pruefen.ps1` / `.cmd` | PowerShell | Selbsttest: Läuft alles? Sind Companion, OBS, RM-CR und Teams erreichbar? |
 | `tools/companion_config.py` | Python | Erzeugt die Companion-Konfiguration (`Raum5_Companion.companionconfig`) als Code statt per Hand. So ist sie reproduzierbar und versioniert. |
-| `test/*.js`, `test/*.py` | JavaScript (Node.js + Playwright), Python | Automatische Tests: Nachgebautes Companion und RM-CR (Mocks). Die Seite wird im Headless-Chromium bedient. Die Konfiguration wird geprüft. |
+| `test/mock-*.js`, `test/mock-*.py` | JavaScript (Node.js), Python | Nachgebaute Geräte (Companion, Matrix, Displays, PTZ-Kamera) zum Ausprobieren ohne den Raum und für `tools/screenshots.ps1`. |
 
 ## Warum so gebaut
 

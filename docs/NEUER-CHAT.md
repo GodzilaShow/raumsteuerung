@@ -19,8 +19,8 @@ UI Automation gesteuert (`teams-steuerung.ps1`). **`Raumsteuerung.exe`** (Tray, 
 Webserver + Teams-Steuerung, zeigt Status, Einstellungen, Pausenbild.
 
 ## Dateien
-- `Raumsteuerung/raumsteuerung.html` – Tablet-Seite. Tests: `bash test/alle-tests.sh` (Companion-Konfig, Funktion,
-  Chaos; Mock `test/mock-companion.js`). Nach Änderungen Tests laufen lassen.
+- `Raumsteuerung/raumsteuerung.html` – Tablet-Seite. Keine automatischen Tests mehr: nach Änderungen von Hand
+  am Raum-PC mit dem echten Companion prüfen (ohne Raum-PC: Mock `test/mock-companion.js`).
 - `Raumsteuerung/teams-steuerung.ps1` – Teams: neues Meeting („Jetzt besprechen“), Link öffnen (Just Social),
   Mikro/Kamera, Bildschirm teilen, Teams-Fenster auf den Teams-Bildschirm, Einladen-Dialog mit QR, Abmelde-Erkennung.
   Einstellungen in `mikro-automatik.json` (Name historisch). `.ps1` = UTF-8 mit BOM + CRLF beibehalten.

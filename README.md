@@ -26,12 +26,9 @@ python3 -I tools/mikrofone-companion.py Raum5_Companion.companionconfig Raum5_Co
 
 ## Testen ohne Raum-PC
 
-```
-test/alle-tests.sh     # Konfiguration, Tablet, Chaos (Störungen + 500 Zufallstipps)
-API_PORT=8100 PAGE_PORT=8180 PWSH=pwsh test/alle-tests.sh   # wenn echter Companion/Webserver 8000/8080 belegen
-```
+Automatische Tests gibt es nicht mehr; geprüft wird von Hand am Raum-PC mit dem echten Companion.
 
 Der Mock (`test/mock-companion.js --config …`) führt die Buttons aus der
-echten Konfiguration aus. Einzeln: `node test/mock-companion.js --config Raum5_Companion.companionconfig`,
+echten Konfiguration aus: `node test/mock-companion.js --config Raum5_Companion.companionconfig`,
 Seite unter http://127.0.0.1:8080/, Zustand ändern z. B. `curl "127.0.0.1:8000/_test/set?r5_pmic=3"`,
 Companion „abstürzen“ lassen mit `?down=1`, hängen mit `?hang=1`, Störungen `slow=ms`, `flaky=0.2`, `lagdown=ms`, `dropup=n`, Pegel `curl "127.0.0.1:8001/set?1=78"`.
