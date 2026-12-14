@@ -15,7 +15,7 @@ Belege:
 Die Skripte wurden am 14.12.2026 aus dem Repo entfernt (Commit `8343286`); seitdem wird nur noch von Hand am
 Raum-PC mit dem echten Companion geprüft (Abschnitt 2). Die Ergebnisse unten sind die letzten Läufe vor dem
 Entfernen. Die Skripte lassen sich mit `git checkout 80f4850 -- test/` wiederherstellen.
-Begründung für das Entfernen: [[FEHLT: Begründung von Arsenij]]
+Begründung für das Entfernen: Die automatischen Tests werden nicht mehr benötigt (Entscheidung vom 14.12.2026).
 
 | Nr. | Test | Werkzeug | Datum | Ergebnis |
 |---|---|---|---|---|
