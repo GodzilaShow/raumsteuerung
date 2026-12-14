@@ -91,8 +91,10 @@ nachfragt („Warum?“, „Was wäre die Alternative?“, „Was passiert, wenn
 ## D. Betrieb, Qualität, Wirtschaftlichkeit
 
 **17. Wie haben Sie getestet?**
-- Automatisch: Konfigurationsprüfung (55 Prüfungen), Funktionstest + Chaos-Test der Seite gegen Mocks.
-- Am Raum-PC: Testfälle T1–T8 mit Protokoll, Auswertung 22.10.–01.12. (25 von 31 Beitritten im 1. Versuch).
+- Automatisch (bis 13.12.2026): Konfigurationsprüfung (55 Prüfungen), Funktionstest + Chaos-Test der Seite gegen
+  Mocks. Am 14.12. entfernt; seitdem nur von Hand mit dem echten Companion. Begründung: [[FEHLT]]
+- Am Raum-PC: Testfälle T1–T8 mit Protokoll, Auswertung 22.10.–01.12. (25 von 31 Beitritten im 1. Versuch);
+  Prüfung von Hand M1–M6 am 14.12.
 - Nutzertest (Texte für ältere Nutzer verständlicher).
 - → `docs/AP2/TESTPROTOKOLL.md`
 

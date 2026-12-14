@@ -29,7 +29,7 @@ Angaben zur KI-Nutzung als Täuschungsversuch (`docs/AP2/VORGABEN.md`). Lieber z
 | Companion-Konfiguration | `tools/companion_config.py`, `*-companion.py` | Generator von der KI; Geräte-Werte (IPs, Kanäle) von Arsenij | 12.10., 23.10. |
 | Installation | `installieren.ps1`, `tools/Raum5_einrichten.ps1` | Code von der KI | 22.10., 30.11. |
 | Desktop des Raumkontos | `tools/desktop-einrichten.ps1` | Code von der KI; am 14.12. hat die KI das Skript am Raum-PC ausgeführt, geprüft (Bildschirmfotos, Registry), Fehler behoben und eine Sicherheitsprüfung gemacht. Entscheidungen (Symbole gelöscht lassen, kein BitLocker, Rechte entfernen) von Arsenij | 7e94edc, af1ec29 (14.12.) |
-| Tests | `test/*` | von der KI | 12.10., 20.10., 01.12. |
+| Tests | `test/*` | von der KI; automatische Tests am 14.12. entfernt, Geräte-Mocks bleiben | 12.10., 20.10., 01.12., 14.12. (8343286) |
 | Technische Doku | `UEBERGABE.md`, `ANLEITUNG.txt`, `TECHNIK.md`, `SICHERHEIT.md`, `docs/*.md` | Text überwiegend von der KI, Inhalte/Entscheidungen aus der Arbeit mit Arsenij | laufend |
 | Nutzertest-Simulation | Hilfe- und Starttexte | KI hat einen Nutzertest „55-jähriger Mitarbeiter“ durchgespielt, Arsenij hat entschieden, was geändert wird | 30.11. |
 

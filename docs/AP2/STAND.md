@@ -32,6 +32,8 @@ Stand: 01.12.2026.
 
 - Teams-Steuerung nach Teams-Update repariert, Selbsttest nach Updates, Sperr-Hinweis am Tablet.
 - Tests (04.12.2026): Companion-Konfiguration 55/55, Tablet-Seite 93/93, Chaos 19/19 (Playwright mit Edge).
+  Automatische Tests am 14.12.2026 entfernt (Commit `8343286`); Prüfung von Hand am 14.12.: Raum starten und Ton OK,
+  Teams-Meeting nicht geprüft (Teams nicht angemeldet), siehe `TESTPROTOKOLL.md` M1–M6.
 - Offen (Hardware): Displays, Matrix, PTZ, AV-Netz 192.168.55.0/24, Kiosk am echten Tablet.
 
 Dokument (Gerüst mit Leitfragen): https://claude.ai/artifact/8xyc9nko2rwYG1Jpyn27Z6

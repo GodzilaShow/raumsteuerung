@@ -15,8 +15,9 @@ Ziel: ein ehrliches Bild, was fertig ist, was nur geplant ist und was sich wider
 
 1. **Lesen:** `UEBERGABE.md`, `ANLEITUNG.txt`, `TECHNIK.md`, `SICHERHEIT.md`, `docs/NETZPLAN.md`, `docs/KONTEXT-Raum-PC.md`,
    `docs/AP2/VORGABEN.md`, dann den Code: `Raumsteuerung/` (HTML, PS1), `tools/RaumsteuerungTray/` (C#), `android-kiosk/`,
-   `test/`, `tools/*.py`, `Raum5_Companion.companionconfig` (nur Struktur), `docs/sprechertisch-3d.html` (Raum- und Kabelmodell).
-2. **Tests laufen lassen:** `bash test/alle-tests.sh`. Ergebnis mit Zahlen festhalten. Fehlschläge nicht reparieren, nur melden.
+   `test/` (nur noch Geräte-Mocks), `tools/*.py`, `Raum5_Companion.companionconfig` (nur Struktur), `docs/sprechertisch-3d.html` (Raum- und Kabelmodell).
+2. **Tests:** Automatische Tests gibt es seit 14.12.2026 nicht mehr (Commit `8343286`). Prüfen, ob
+   `docs/AP2/TESTPROTOKOLL.md` dazu passt (letzte automatische Läufe, Prüfung von Hand ab 14.12.). Fehlschläge nur melden.
 3. **Prüfen und als Tabelle ausgeben** (Spalten: Bereich · Befund · Beleg Datei:Zeile · Schwere hoch/mittel/niedrig · Vorschlag):
    - Widersprüche zwischen Dokumenten (z. B. IPs, Ports, Gerätenamen, Raummaße, WLAN-AP ja/nein, Anzahl RM-TT,
      Netz 192.168.137.x vs. 192.168.55.x, Zahl der Sitzplätze, Branch-Namen).

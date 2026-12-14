@@ -36,3 +36,4 @@ Summe: 16 Tage mit Commits zwischen 12.10. und 01.12.2026, 194 Commits (Stand 01
   - 22.10.: Publikum-Kamera fest statt Mikrofon-Automatik
   - 05.11.: neues Meeting pro Besprechung statt festem Raum-Meeting (Datenschutz)
   - 01.12.: Teams-Update → Selbsttest als dauerhafte Maßnahme
+  - 14.12.: automatische Tests entfernt → Prüfung nur noch von Hand am Raum-PC mit dem echten Companion

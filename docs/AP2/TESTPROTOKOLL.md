@@ -1,15 +1,21 @@
 # Testprotokoll – Material für Kapitel 6 (Qualitätssicherung) und Anhang
 
-Stand: 01.12.2026. **Nur Tests, die wirklich gelaufen sind**, mit Beleg (Protokolldatei oder Commit).
+Stand: 14.12.2026. **Nur Tests, die wirklich gelaufen sind**, mit Beleg (Protokolldatei oder Commit).
 Geplante Tests mit Hardware, die noch fehlt, stehen getrennt unten. Alles hier ist Rohmaterial: Auswahl,
 Formulierung und Bewertung in der Doku macht Arsenij.
 
 Belege:
 - `C:\Raumsteuerung\teams-steuerung.log` auf dem Raum-PC (Protokoll der Teams-Steuerung seit 22.10.2026)
 - Git-Historie im Repo (`git log`)
-- `bash test/alle-tests.sh` (automatische Tests)
+- Automatische Tests bis 13.12.2026: Skripte im Repo bis Commit `80f4850` (`test/alle-tests.sh`), seit Commit
+  `8343286` (14.12.2026) entfernt
 
-## 1. Automatische Tests (ohne Hardware)
+## 1. Automatische Tests (ohne Hardware) – bis 13.12.2026
+
+Die Skripte wurden am 14.12.2026 aus dem Repo entfernt (Commit `8343286`); seitdem wird nur noch von Hand am
+Raum-PC mit dem echten Companion geprüft (Abschnitt 2). Die Ergebnisse unten sind die letzten Läufe vor dem
+Entfernen. Die Skripte lassen sich mit `git checkout 80f4850 -- test/` wiederherstellen.
+Begründung für das Entfernen: [[FEHLT: Begründung von Arsenij]]
 
 | Nr. | Test | Werkzeug | Datum | Ergebnis |
 |---|---|---|---|---|
@@ -54,6 +60,20 @@ und Registry des Raumkontos.
 | D10 | Papierkorb ausgeblendet | nicht sichtbar | **Fehler**: Registry-Wert gesetzt, Symbol bleibt sichtbar → von Hand: Designs → Desktopsymboleinstellungen | |
 | D11 | Windows-Benachrichtigungen aus | `ToastEnabled = 0` | **OK** | |
 | D12 | Fremde Symbole aus `C:\Users\Public\Desktop` | keine | Companion, Edge, OBS, RM Device Finder wurden am 14.12. vom Admin-Konto gelöscht (Entscheidung: bleiben gelöscht); Google Chrome bleibt | |
+
+### Prüfung von Hand mit dem echten Companion, 14.12.2026
+
+Stand des Codes: Commit `80f4850`. Tablet-Seite im Browser am Raum-PC (`http://localhost:8080/raumsteuerung.html`,
+von `C:\Raumsteuerung\server.ps1`), Companion auf Port 8000. Kontrolle über die Companion-Variablen (`/api/custom-variable/…`).
+
+| Nr. | Testfall | Erwartung | Uhrzeit | Ergebnis | Beleg |
+|---|---|---|---|---|---|
+| M1 | „Raum starten“ | Steuerseite mit großem Knopf „Neues Teams-Meeting“ | ca. 11:25 | **OK** | Bildschirmfoto |
+| M2 | Lautsprecher „Lauter“ | Anzeige 30 % → 40 %, `r5_vol_db` −2600 → −2100 | ca. 11:26 | **OK** | Companion-Variable |
+| M3 | Lautsprecher „Leiser“ | Anzeige 40 % → 30 %, `r5_vol_db` −2100 → −2600 | ca. 11:26 | **OK** | Companion-Variable |
+| M4 | „Ton aus“ / „Ton an“ | Anzeige „AUS“, `r5_spk_mute` = 1, Pegel bleibt; danach wieder 0 | ca. 11:26 | **OK** | Companion-Variable |
+| M5 | „Neues Teams-Meeting“ | Meeting startet, Tablet zeigt Meeting-Knöpfe | 11:26 | **Fehler**: „Jetzt besprechen“ gedrückt, Teams blieb im Dialog „Besprechung beginnen“; Teams war **nicht angemeldet** (Hinweis „Sie müssen sich erneut anmelden“). Tablet blieb bei „Teams-Meeting startet …“ | Log 11:26:09–11:26:10, Bildschirmfoto |
+| M6 | Im Meeting: Mikro, Kamera, Präsentation, „Verlassen“ | Knöpfe wirken | – | **nicht geprüft** (wegen M5) – [[FEHLT: nach Anmeldung in Teams wiederholen]] | |
 
 ## 3. Auswertung des Protokolls 22.10.–01.12.2026
 
